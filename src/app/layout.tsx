@@ -91,7 +91,7 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)]" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
