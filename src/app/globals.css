@@ -3,71 +3,71 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   GENZDEVWORKS — "Print Shop" system
-   Newsprint paper, ink borders, hard offset shadows, saturated gradient
-   panels. Zero radius anywhere. Every colour lives here as a token.
+   GENZDEVWORKS — "Emerald Studio" system
+   Calm neutral surfaces, one emerald gradient, soft depth, generous radius.
+   The gradient is reserved for the hero glow, the footer and primary CTAs.
+   Every colour lives here as a token — legacy token names (yolk, flame …)
+   are kept so components don't break, but all now resolve to emerald tones.
    ========================================================================== */
 
 @theme {
   --color-emerald-pop: #059669;
-  --color-cobalt-pop: #1E40AF;
-  --color-yolk: #FFD23F;
-  --color-flame: #FF5A1F;
-  --color-bubblegum: #FF3D7F;
+  --color-cobalt-pop: #047857;
+  --color-yolk: #6EE7B7;
+  --color-flame: #10B981;
+  --color-bubblegum: #10B981;
   --color-mint: #34D399;
-  --color-sky-pop: #60A5FA;
-  --color-grape: #7C3AED;
+  --color-sky-pop: #5EEAD4;
+  --color-grape: #065F46;
 }
 
 @layer base {
   :root {
-    --bg: #F3EFE6;
-    --paper: #FFFDF8;
-    --ink: #0E0E10;
-    --sub: #5A5750;
-    --line: #D9D2C3;
-    --edge: #0E0E10;
-    --shadow: #0E0E10;
+    --bg: #F5F8F6;
+    --paper: #FFFFFF;
+    --ink: #0A1F17;
+    --sub: #5B6B63;
+    --line: #E2EAE5;
+    --edge: #DCE5DF;
+    --shadow: rgba(6, 78, 59, 0.14);
     --accent: #059669;
-    --accent-2: #1E40AF;
+    --accent-2: #047857;
     --on-accent: #FFFFFF;
 
-    --yolk: #FFD23F;
-    --flame: #FF5A1F;
-    --bubblegum: #FF3D7F;
+    /* legacy names → emerald family */
+    --yolk: #6EE7B7;
+    --flame: #10B981;
+    --bubblegum: #10B981;
     --mint: #34D399;
-    --sky: #60A5FA;
-    --grape: #7C3AED;
+    --sky: #5EEAD4;
+    --grape: #065F46;
     --emerald: #059669;
-    --cobalt: #1E40AF;
-    --lime: #CCFF2E;
-    --navy: #0B1230;
+    --cobalt: #047857;
+    --lime: #A7F3D0;
+    --navy: #03120D;
 
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+    --grad: linear-gradient(135deg, #059669 0%, #047857 50%, #064E3B 100%);
+    --soft-c: 6, 78, 59;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
 
     color-scheme: light;
   }
 
   .dark {
-    --bg: #0B0D12;
-    --paper: #12151C;
-    --ink: #F3EFE6;
-    --sub: #9BA1AD;
-    --line: #262B36;
-    --edge: #E9E4D8;
-    --shadow: #059669;
+    --bg: #03120D;
+    --paper: #0A1C15;
+    --ink: #ECFDF5;
+    --sub: #8FA89C;
+    --line: #13291F;
+    --edge: #1A3529;
+    --shadow: rgba(0, 0, 0, 0.5);
     --accent: #34D399;
-    --accent-2: #60A5FA;
-    --on-accent: #0B0D12;
+    --accent-2: #6EE7B7;
+    --on-accent: #03120D;
+    --soft-c: 0, 0, 0;
     color-scheme: dark;
-  }
-
-  /* The house rule: nothing is rounded. Ever. */
-  *,
-  *::before,
-  *::after {
-    border-radius: 0 !important;
   }
 
   html {
@@ -80,12 +80,12 @@
     color: var(--ink);
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
-    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--yolk);
-    color: #0E0E10;
+    background: #34D399;
+    color: #03120D;
   }
 
   input,
@@ -103,7 +103,27 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+    border-radius: 8px;
   }
+}
+
+/* ------------------------------------------------------- soft depth -- */
+/* Registered as utilities so hover:/group-hover: variants work. */
+
+@utility soft-sm {
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(var(--soft-c), 0.06), 0 6px 16px -6px rgba(var(--soft-c), 0.14);
+}
+@utility soft-md {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(var(--soft-c), 0.05), 0 14px 36px -12px rgba(var(--soft-c), 0.2);
+}
+@utility soft-lg {
+  border-radius: 28px;
+  box-shadow: 0 2px 6px rgba(var(--soft-c), 0.05), 0 32px 64px -24px rgba(var(--soft-c), 0.3);
+}
+@utility soft-glow {
+  box-shadow: 0 2px 6px rgba(var(--soft-c), 0.06), 0 24px 48px -16px rgba(5, 150, 105, 0.35);
 }
 
 /* Component classes live in a layer so Tailwind utilities (hidden, lg:flex …) can override them. */
@@ -112,77 +132,94 @@
 
 .f-display {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
-  font-stretch: 125%;
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .f-display-narrow {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
-  font-stretch: 100%;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .f-serif {
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .f-mono {
   font-family: var(--font-mono), ui-monospace, monospace;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .label {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
+/* Emerald gradient text for the one accented word in a headline */
+.text-grad {
+  background: linear-gradient(120deg, #34D399 0%, #059669 45%, #047857 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ------------------------------------------------------------- panels -- */
+/* All panels resolve to the brand gradient (with slight tonal variation)
+   so the site reads as one colour story. */
+
+.panel-emerald,
+.panel-cobalt,
+.panel-flame,
+.panel-grape {
+  border-radius: 28px;
+  color: #ECFDF5;
+}
 
 .panel-emerald {
   background:
     radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.28) 0%, transparent 50%),
     radial-gradient(circle at 12% 78%, rgba(0, 0, 0, 0.36) 0%, transparent 48%),
     linear-gradient(135deg, #059669 0%, #047857 50%, #064E3B 100%);
-  color: #F3EFE6;
 }
 
+/* deep "midnight emerald" */
 .panel-cobalt {
   background:
-    radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.22) 0%, transparent 50%),
     radial-gradient(circle at 12% 78%, rgba(0, 0, 0, 0.42) 0%, transparent 48%),
-    linear-gradient(135deg, #1E40AF 0%, #1E3A8A 50%, #0F172A 100%);
-  color: #F3EFE6;
+    linear-gradient(135deg, #064E3B 0%, #022C22 55%, #03120D 100%);
 }
 
+/* bright emerald → teal */
 .panel-flame {
   background:
-    radial-gradient(circle at 88% 12%, rgba(255, 210, 63, 0.32) 0%, transparent 50%),
-    radial-gradient(circle at 12% 78%, rgba(0, 0, 0, 0.34) 0%, transparent 48%),
-    linear-gradient(135deg, #FF5A1F 0%, #E2361A 50%, #7A1A0C 100%);
-  color: #FFF8EC;
+    radial-gradient(circle at 88% 12%, rgba(167, 243, 208, 0.32) 0%, transparent 50%),
+    radial-gradient(circle at 12% 78%, rgba(0, 0, 0, 0.3) 0%, transparent 48%),
+    linear-gradient(135deg, #10B981 0%, #0D9488 50%, #065F46 100%);
 }
 
+/* forest */
 .panel-grape {
   background:
-    radial-gradient(circle at 88% 12%, rgba(255, 61, 127, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 88% 12%, rgba(94, 234, 212, 0.24) 0%, transparent 50%),
     radial-gradient(circle at 12% 78%, rgba(0, 0, 0, 0.4) 0%, transparent 48%),
-    linear-gradient(135deg, #7C3AED 0%, #5B21B6 50%, #2E1065 100%);
-  color: #F5F0FF;
+    linear-gradient(135deg, #047857 0%, #065F46 50%, #022C22 100%);
 }
 
-/* Halftone dot overlay — the "printed" texture on coloured panels */
+/* Soft light sheen on coloured panels (was a halftone dot print) */
 .halftone {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 .halftone::after {
   content: "";
@@ -190,31 +227,50 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
-  background-size: 9px 9px;
-  mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 80% 10%, #000 0%, transparent 70%);
 }
 
-/* Faint ruled-paper grid for neutral sections */
+/* Faint dotted grid for neutral sections */
 .ruled {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -1px -1px;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.2px);
+  background-size: 28px 28px;
 }
 
 /* -------------------------------------------------- cards and buttons -- */
 
 .card-pop {
   background: var(--paper);
-  border: 2px solid var(--edge);
-  box-shadow: 6px 6px 0 0 var(--shadow);
-  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(var(--soft-c), 0.05), 0 12px 32px -14px rgba(var(--soft-c), 0.18);
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color 300ms;
 }
 .card-pop:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 0 var(--shadow);
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  box-shadow: 0 2px 6px rgba(var(--soft-c), 0.06), 0 30px 60px -22px rgba(5, 150, 105, 0.35);
+}
+
+/* Spotlight that follows the pointer inside a card (set --mx/--my via JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.16), transparent 60%);
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
 }
 
 .btn {
@@ -223,68 +279,110 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.95rem 1.4rem;
-  border: 2px solid #0E0E10;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12.5px;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   line-height: 1;
-  box-shadow: 4px 4px 0 0 #0E0E10;
-  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 200ms;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 400ms var(--ease-out), box-shadow 400ms var(--ease-out), background-color 300ms, color 300ms;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
 }
+/* sheen sweep on hover */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 800ms var(--ease-out);
+}
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 0 #0E0E10;
+  transform: translateY(-2px);
+}
+.btn:hover::after {
+  transform: translateX(120%);
 }
 .btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 0 #0E0E10;
+  transform: translateY(0) scale(0.98);
 }
 .btn:disabled {
   opacity: 0.4;
   pointer-events: none;
 }
-.btn-yolk { background: var(--yolk); color: #0E0E10; }
-.btn-ink { background: #0E0E10; color: #F3EFE6; }
-.btn-paper { background: #FFFDF8; color: #0E0E10; }
-.btn-emerald { background: #059669; color: #fff; }
+.btn-yolk,
+.btn-emerald {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 28px -10px rgba(5, 150, 105, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn-yolk:hover,
+.btn-emerald:hover {
+  box-shadow: 0 18px 40px -12px rgba(5, 150, 105, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-ink {
+  background: #0A1F17;
+  color: #ECFDF5;
+  box-shadow: 0 10px 24px -12px rgba(10, 31, 23, 0.6);
+}
+.btn-paper {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0A1F17;
+  border-color: rgba(10, 31, 23, 0.08);
+  backdrop-filter: blur(8px);
+}
 
 .dark .btn-ink {
-  background: #F3EFE6;
-  color: #0E0E10;
+  background: #ECFDF5;
+  color: #03120D;
+}
+
+/* Frosted glass surface */
+.glass {
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 /* Form fields */
 .field {
   width: 100%;
-  background: var(--bg);
-  border: 2px solid var(--edge);
-  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
   font-size: 16px;
   color: var(--ink);
   outline: none;
-  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  transition: border-color 250ms, box-shadow 350ms var(--ease-out);
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--edge));
 }
 .field:focus {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 0 var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 /* Animated underline for inline links */
 .link-wipe {
   background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 2px;
+  background-size: 0% 1.5px;
   background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 320ms var(--ease-out);
+  background-position: 100% 100%;
+  transition: background-size 450ms var(--ease-out);
 }
 .link-wipe:hover {
-  background-size: 100% 2px;
+  background-size: 100% 1.5px;
+  background-position: 0 100%;
 }
 
 /* ------------------------------------------------------------ marquee -- */
@@ -293,6 +391,7 @@
   display: flex;
   overflow: hidden;
   user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .marquee__track {
   display: flex;
@@ -331,6 +430,38 @@
   50% { transform: rotate(3deg); }
 }
 
+/* Slow drifting aurora blobs (hero / footer glow) */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+}
+.aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Soft pulsing status dot */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ping-soft {
+  position: relative;
+}
+.ping-soft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: ping-soft 1.8s var(--ease-out) infinite;
+}
+
 @keyframes skeleton {
   0% { background-position: 100% 0; }
   100% { background-position: -100% 0; }
@@ -338,6 +469,7 @@
 .skeleton {
   background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 50%, var(--paper)) 50%, var(--line) 75%);
   background-size: 200% 100%;
+  border-radius: 12px;
   animation: skeleton 1.4s linear infinite;
 }
 
@@ -365,19 +497,19 @@ html.lenis body {
 /* ---------------------------------------------------------- scrollbar -- */
 
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
-  border-left: 2px solid var(--edge);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border: 2px solid var(--edge);
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg));
+  border: 3px solid var(--bg);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--yolk);
+  background: var(--accent);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -398,7 +530,8 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .marquee__track {
+  .marquee__track,
+  .aurora {
     animation: none;
   }
 }

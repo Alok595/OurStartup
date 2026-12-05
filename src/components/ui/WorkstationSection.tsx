@@ -29,7 +29,7 @@ const FALLBACK: Testimonial[] = [
   },
 ];
 
-const CARD_COLORS = ["#FFD23F", "#34D399", "#FF8FB4", "#60A5FA", "#FF9A6B", "#C4B5FD"];
+const CARD_COLORS = ["#6EE7B7", "#34D399", "#A7F3D0", "#5EEAD4", "#6EE7B7", "#99F6E4"];
 
 export default function WorkstationSection() {
   const [idx, setIdx] = useState(0);
@@ -100,13 +100,13 @@ export default function WorkstationSection() {
   const color = CARD_COLORS[idx % CARD_COLORS.length];
 
   return (
-    <section className="relative overflow-hidden border-t-2 border-[var(--edge)] bg-[var(--bg)] px-5 py-14 sm:px-8 sm:py-20">
+    <section className="relative overflow-hidden border-t border-[var(--edge)] bg-[var(--bg)] px-5 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <Reveal>
               <p className="label flex items-center gap-2 text-[var(--sub)]">
-                <span className="inline-block h-3 w-3 bg-[var(--sky)]" /> (05) Client stories
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--sky)]" /> (05) Client stories
               </p>
             </Reveal>
             <h2 className="f-display mt-6 text-[11vw] text-[var(--ink)] sm:text-7xl lg:text-[6.2rem]">
@@ -128,32 +128,32 @@ export default function WorkstationSection() {
           <div className="relative lg:col-span-8" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             <motion.div
               aria-hidden
-              animate={{ rotate: idx % 2 ? 3 : -3, backgroundColor: CARD_COLORS[(idx + 1) % CARD_COLORS.length] }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-[var(--edge)]"
+              animate={{ y: idx % 2 ? 28 : 24, scale: 0.92 }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="absolute inset-0 rounded-[28px] border border-[var(--line)] bg-[var(--paper)] opacity-50"
             />
             <motion.div
               aria-hidden
-              animate={{ rotate: idx % 2 ? -1.5 : 1.5, backgroundColor: color }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="absolute inset-0 border-2 border-[var(--edge)]"
+              animate={{ y: idx % 2 ? 14 : 12, scale: 0.96 }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="absolute inset-0 rounded-[28px] border border-[var(--line)] bg-[var(--paper)] opacity-80"
             />
-            <div className="relative min-h-[340px] border-2 border-[var(--edge)] bg-[var(--paper)] p-7 sm:min-h-[320px] sm:p-10">
-              <span aria-hidden className="f-serif pointer-events-none absolute -top-6 right-6 select-none text-[11rem] leading-none" style={{ color }}>
+            <div className="relative min-h-[340px] overflow-hidden rounded-[28px] border border-[var(--line)] bg-[var(--paper)] p-7 soft-lg sm:min-h-[320px] sm:p-10">
+              <span aria-hidden className="f-serif text-grad pointer-events-none absolute -top-6 right-6 select-none text-[11rem] leading-none opacity-60">
                 &rdquo;
               </span>
               <AnimatePresence mode="wait">
                 <motion.figure
                   key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
+                  initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
                   transition={{ duration: 0.45, ease: EASE }}
                   className="relative flex h-full flex-col justify-between gap-10"
                 >
                   <blockquote className="f-display-narrow text-2xl leading-[1.18] text-[var(--ink)] sm:text-[2rem]">{t?.quote}</blockquote>
                   <figcaption className="flex flex-wrap items-center gap-4">
-                    <span className="f-display grid h-14 w-14 place-items-center border-2 border-[#0E0E10] text-2xl text-[#0E0E10]" style={{ backgroundColor: color }}>
+                    <span className="f-display grid h-14 w-14 place-items-center rounded-full text-2xl text-[#03120D]" style={{ backgroundColor: color }}>
                       {t?.name.charAt(0)}
                     </span>
                     <span>
@@ -162,7 +162,7 @@ export default function WorkstationSection() {
                     </span>
                     <span className="ml-auto flex gap-1" aria-label={`${t?.rating} out of 5`}>
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <span key={i} className="h-3.5 w-3.5 border-2 border-[var(--edge)]" style={{ backgroundColor: i < (t?.rating ?? 5) ? "var(--yolk)" : "transparent" }} />
+                        <span key={i} className="text-lg leading-none" style={{ color: i < (t?.rating ?? 5) ? "#10B981" : "var(--edge)" }}>★</span>
                       ))}
                     </span>
                   </figcaption>
@@ -173,16 +173,16 @@ export default function WorkstationSection() {
 
           {/* Index */}
           <div className="flex flex-col lg:col-span-4">
-            <div className="flex items-center justify-between border-b-2 border-[var(--edge)] pb-4">
+            <div className="flex items-center justify-between border-b border-[var(--edge)] pb-4">
               <span className="f-display text-5xl tabular-nums text-[var(--ink)]">
                 {String(idx + 1).padStart(2, "0")}
                 <span className="text-xl text-[var(--sub)]">/{String(items.length).padStart(2, "0")}</span>
               </span>
               <div className="flex gap-2">
-                <button onClick={() => go(-1)} aria-label="Previous story" className="grid h-12 w-12 place-items-center border-2 border-[var(--edge)] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]">
+                <button onClick={() => go(-1)} aria-label="Previous story" className="grid h-12 w-12 place-items-center rounded-full border border-[var(--edge)] text-[var(--ink)] transition-all duration-300 hover:-translate-x-0.5 hover:bg-[var(--ink)] hover:text-[var(--bg)]">
                   ←
                 </button>
-                <button onClick={() => go(1)} aria-label="Next story" className="grid h-12 w-12 place-items-center border-2 border-[var(--edge)] bg-[var(--ink)] text-[var(--bg)] transition-colors hover:bg-[var(--yolk)] hover:text-[#0E0E10]">
+                <button onClick={() => go(1)} aria-label="Next story" className="grid h-12 w-12 place-items-center rounded-full text-white transition-all duration-300 [background:var(--grad)] hover:translate-x-0.5 hover:shadow-[0_10px_24px_-8px_rgba(5,150,105,0.6)]">
                   →
                 </button>
               </div>
@@ -198,7 +198,7 @@ export default function WorkstationSection() {
                   >
                     <span className="flex items-center gap-3">
                       <span
-                        className="h-3 w-3 border-2 border-[var(--edge)] transition-colors"
+                        className="h-2 w-2 rounded-full transition-colors"
                         style={{ backgroundColor: i === idx ? CARD_COLORS[i % CARD_COLORS.length] : "transparent" }}
                       />
                       <span className="text-lg font-semibold">{it.name}</span>
@@ -221,18 +221,18 @@ export default function WorkstationSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => !submitting && setModalOpen(false)}
-              className="absolute inset-0 bg-[#0E0E10]/70"
+              className="absolute inset-0 bg-[#0A1F17]/70"
             />
             <motion.div
               initial={{ opacity: 0, y: 40, rotate: -2 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               exit={{ opacity: 0, y: 30, rotate: 2 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="relative w-full max-w-md border-2 border-[var(--edge)] bg-[var(--paper)] shadow-[10px_10px_0_var(--yolk)]"
+              className="relative w-full max-w-md overflow-hidden border border-[var(--line)] bg-[var(--paper)] soft-lg"
             >
               {success ? (
                 <div className="flex flex-col items-center px-8 py-14 text-center">
-                  <span className="grid h-16 w-16 place-items-center border-2 border-[#0E0E10] bg-[var(--mint)] text-[#0E0E10]">
+                  <span className="grid h-16 w-16 place-items-center rounded-full bg-[var(--mint)] text-[#03120D]">
                     <Check size={30} strokeWidth={3} />
                   </span>
                   <h3 className="f-display mt-6 text-3xl text-[var(--ink)]">Got it!</h3>
@@ -240,9 +240,9 @@ export default function WorkstationSection() {
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center justify-between border-b-2 border-[var(--edge)] bg-[var(--yolk)] px-6 py-4 text-[#0E0E10]">
+                  <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-5 text-[var(--ink)]">
                     <h3 className="f-display-narrow text-xl">Share your story</h3>
-                    <button onClick={() => setModalOpen(false)} aria-label="Close" className="grid h-8 w-8 place-items-center border-2 border-[#0E0E10] hover:bg-[#0E0E10] hover:text-[var(--yolk)]">
+                    <button onClick={() => setModalOpen(false)} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-full border border-[var(--edge)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]">
                       <X size={16} strokeWidth={3} />
                     </button>
                   </div>
@@ -261,8 +261,8 @@ export default function WorkstationSection() {
                             type="button"
                             onClick={() => setForm({ ...form, rating: s })}
                             aria-label={`${s} stars`}
-                            className="grid h-10 w-10 place-items-center border-2 border-[var(--edge)] text-sm font-bold transition-transform hover:-translate-y-0.5"
-                            style={{ backgroundColor: s <= form.rating ? "var(--yolk)" : "transparent", color: s <= form.rating ? "#0E0E10" : "var(--sub)" }}
+                            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--edge)] text-sm font-bold transition-transform hover:-translate-y-0.5"
+                            style={{ backgroundColor: s <= form.rating ? "var(--yolk)" : "transparent", color: s <= form.rating ? "#0A1F17" : "var(--sub)" }}
                           >
                             {s}
                           </button>

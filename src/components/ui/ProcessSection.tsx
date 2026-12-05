@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { EASE, Reveal } from "@/components/ui/motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { EASE, Reveal, ScrollLine, SplitWords } from "@/components/ui/motion";
 
 const STEPS = [
   { n: "01", title: "Talk", body: "One call. We learn your goals, users and budget, then send a fixed-price plan." },
@@ -12,68 +12,70 @@ const STEPS = [
 ];
 
 export default function ProcessSection() {
-  const [active, setActive] = useState(0);
-  const [hovering, setHovering] = useState(false);
-
-  // walk through the steps on its own until someone points at one
-  useEffect(() => {
-    if (hovering) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 2600);
-    return () => clearInterval(t);
-  }, [hovering]);
-
   return (
-    <section className="relative overflow-hidden border-t-2 border-[var(--edge)] bg-[var(--lime)] px-5 py-14 text-[#0B1230] sm:px-8 sm:py-20">
-      <div className="mx-auto max-w-[1400px]">
-        <Reveal>
-          <p className="label">How we work</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="f-display mt-4 text-[11vw] uppercase leading-[0.9] sm:text-7xl lg:text-[6.2rem]">
-            Four steps. <span className="text-[var(--cobalt)]">No surprises.</span>
-          </h2>
-        </Reveal>
+    <section className="relative overflow-hidden bg-[var(--bg)] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <Reveal>
+              <p className="label flex items-center gap-2 text-[var(--accent)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" /> How we work
+              </p>
+            </Reveal>
+            <h2 className="f-display mt-5 text-[12vw] text-[var(--ink)] sm:text-7xl lg:text-[5.4rem]">
+              <SplitWords text="Four steps." />
+              <span className="block">
+                <span className="f-serif text-grad pr-[0.06em]">No surprises.</span>
+              </span>
+            </h2>
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--sub)]">
+                A simple, transparent rhythm from first call to launch day, so you always know what happens next.
+              </p>
+            </Reveal>
+          </div>
+        </div>
 
-        <ol
-          className="mt-10 grid border-l-2 border-t-2 border-[#0B1230] sm:mt-14 sm:grid-cols-2 lg:grid-cols-4"
-          onMouseLeave={() => setHovering(false)}
-        >
-          {STEPS.map((s, i) => {
-            const on = i === active;
-            return (
-              <motion.li
-                key={s.n}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
-                onMouseEnter={() => {
-                  setHovering(true);
-                  setActive(i);
-                }}
-                className="relative border-b-2 border-r-2 border-[#0B1230] p-6 sm:p-7"
-              >
-                <span
-                  aria-hidden
-                  className={`absolute inset-0 origin-bottom bg-white transition-transform duration-500 ease-[var(--ease-out)] ${on ? "scale-y-100" : "scale-y-0"}`}
-                />
-                <div className="relative">
-                  <div className="flex items-start justify-between">
-                    <span className="f-display text-6xl leading-none sm:text-7xl">{s.n}</span>
-                    {i < STEPS.length - 1 && (
-                      <span aria-hidden className={`hidden text-2xl transition-transform duration-300 lg:block ${on ? "translate-x-1" : ""}`}>
-                        →
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="f-display mt-6 text-2xl uppercase sm:mt-8">{s.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed">{s.body}</p>
-                </div>
-              </motion.li>
-            );
-          })}
+        <ol className="relative lg:col-span-7">
+          <ScrollLine className="bottom-6 left-[27px] top-6 sm:left-[31px]" />
+          {STEPS.map((s, i) => (
+            <Step key={s.n} s={s} i={i} />
+          ))}
         </ol>
       </div>
     </section>
+  );
+}
+
+function Step({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const lit = useInView(ref, { margin: "0px 0px -45% 0px" });
+  return (
+    <motion.li
+      ref={ref}
+      initial={{ opacity: 0, x: 30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, delay: i * 0.05, ease: EASE }}
+      className="relative flex gap-6 pb-10 last:pb-0 sm:gap-8"
+    >
+      <span
+        className={`relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border text-sm font-semibold transition-all duration-700 ease-[var(--ease-out)] sm:h-16 sm:w-16 ${
+          lit
+            ? "scale-100 border-transparent text-white shadow-[0_12px_30px_-8px_rgba(5,150,105,0.6)] [background:var(--grad)]"
+            : "scale-90 border-[var(--edge)] bg-[var(--paper)] text-[var(--sub)]"
+        }`}
+      >
+        <span className="f-mono">{s.n}</span>
+      </span>
+      <div
+        className={`flex-1 rounded-3xl border p-6 transition-all duration-700 ease-[var(--ease-out)] sm:p-8 ${
+          lit ? "border-[var(--line)] bg-[var(--paper)] soft-md" : "border-transparent bg-transparent"
+        }`}
+      >
+        <h3 className="f-display-narrow text-3xl text-[var(--ink)] sm:text-4xl">{s.title}</h3>
+        <p className="mt-3 max-w-lg text-[16.5px] leading-relaxed text-[var(--sub)]">{s.body}</p>
+      </div>
+    </motion.li>
   );
 }

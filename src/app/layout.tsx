@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Familjen_Grotesk, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
@@ -10,15 +10,15 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import Cursor from "@/components/ui/Cursor";
 import MobileDock from "@/components/ui/MobileDock";
 
-// Display: Archivo with the width axis, so headlines can run expanded.
-const display = Archivo({
+// Display: Bricolage Grotesque with optical sizing, so big headlines tighten up.
+const display = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["wdth"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const body = Familjen_Grotesk({
+const body = Inter_Tight({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -32,7 +32,7 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -108,7 +108,7 @@ export default function RootLayout({
         {/* Paper grain — one fixed layer, GPU-cheap */}
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-0 z-[60] opacity-[0.035] dark:opacity-[0.05]"
+          className="pointer-events-none fixed inset-0 z-[60] opacity-[0.025] dark:opacity-[0.04]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
         />
         <ThemeProvider>

@@ -20,6 +20,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
   const pathname = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
@@ -46,11 +47,13 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: hidden && !open ? -100 : 0 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className={`fixed inset-x-0 top-0 z-[70] transition-[background-color,border-color] duration-300 ${
-          scrolled || open ? "border-b-2 border-[var(--edge)] bg-[var(--paper)]" : "border-b-2 border-transparent bg-transparent"
-        }`}
+        className="fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5"
       >
-        <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-8">
+        <nav
+          className={`mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 rounded-full px-4 transition-all duration-500 ease-[var(--ease-out)] sm:h-[68px] sm:px-6 ${
+            scrolled || open ? "glass max-w-[1240px] soft-md !rounded-full" : "border border-transparent"
+          }`}
+        >
           <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
             <Image src="/images/logo-modified.png" alt="GenZDevWorks Logo" width={112} height={112} priority className="w-8 h-8 shrink-0 transition-transform duration-300 hover:scale-[3.5] hover:z-50 relative origin-top-left" />
             <span
@@ -61,24 +64,26 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-stretch lg:flex">
+          <ul className="hidden items-stretch lg:flex" onMouseLeave={() => setHover(null)}>
             {links.map((l) => {
               const active = pathname?.startsWith(l.href);
+              const lit = hover ? hover === l.href : active;
               return (
-                <li key={l.href}>
+                <li key={l.href} onMouseEnter={() => setHover(l.href)}>
                   <Link
                     href={l.href}
-                    className={`group relative flex h-10 items-center gap-2 overflow-hidden px-4 text-[14px] font-semibold transition-colors ${
-                      active ? "text-[#0E0E10]" : "text-[var(--ink)]"
+                    className={`relative flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors duration-300 ${
+                      lit ? "text-[#03120D]" : "text-[var(--sub)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    <span
-                      className={`absolute inset-0 origin-bottom bg-[var(--yolk)] transition-transform duration-300 ease-[var(--ease-out)] ${
-                        active ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
-                      }`}
-                    />
-                    <span className="label relative !text-[10px] opacity-60">{l.n}</span>
-                    <span className="relative group-hover:text-[#0E0E10]">{l.label}</span>
+                    {lit && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[var(--yolk)]"
+                      />
+                    )}
+                    <span className="relative">{l.label}</span>
                   </Link>
                 </li>
               );
@@ -90,7 +95,7 @@ export default function Navbar() {
             <Link
               href="/login"
               aria-label="Admin login"
-              className="hidden h-10 w-10 place-items-center border-2 border-[var(--edge)] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)] sm:grid"
+              className="hidden h-10 w-10 place-items-center rounded-full border border-[var(--edge)] text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--ink)] hover:text-[var(--bg)] sm:grid"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square">
                 <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
@@ -104,7 +109,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="grid h-10 w-10 place-items-center border-2 border-[var(--edge)] bg-[var(--ink)] text-[var(--bg)] lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[var(--ink)] text-[var(--bg)] lg:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span className={`absolute left-0 h-[2px] w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`} />
@@ -114,7 +119,7 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <motion.div aria-hidden style={{ scaleX: progress }} className="absolute -bottom-[2px] left-0 h-[3px] w-full origin-left bg-[var(--accent)]" />
+        <motion.div aria-hidden style={{ scaleX: progress }} className="fixed left-0 top-0 h-[2px] w-full origin-left bg-[linear-gradient(90deg,#34D399,#059669)]" />
       </motion.header>
 
       <AnimatePresence>
@@ -124,7 +129,7 @@ export default function Navbar() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}
-            className="panel-cobalt halftone fixed inset-0 z-[65] flex flex-col justify-between px-5 pb-8 pt-24 lg:hidden"
+            className="panel-cobalt halftone !rounded-none fixed inset-0 z-[65] flex flex-col justify-between px-5 pb-8 pt-24 lg:hidden"
           >
             <ul className="flex flex-col">
               {links.map((l, i) => (

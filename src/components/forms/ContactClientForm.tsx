@@ -9,19 +9,19 @@ import PageHero from "@/components/ui/PageHero";
 import { Arrow, EASE, Spark } from "@/components/ui/motion";
 
 const SOCIALS = [
-  { name: "Instagram", link: "#", color: "#FF8FB4" },
-  { name: "Email", link: "mailto:genzdevworks@gmail.com", color: "#FFD23F" },
+  { name: "Instagram", link: "#", color: "#A7F3D0" },
+  { name: "Email", link: "mailto:genzdevworks@gmail.com", color: "#6EE7B7" },
   { name: "WhatsApp", link: "https://wa.me/916202585952", color: "#34D399" },
-  { name: "LinkedIn", link: "#", color: "#60A5FA" },
+  { name: "LinkedIn", link: "#", color: "#5EEAD4" },
 ];
 
 const PROJECT_TYPES = [
   { id: "web", label: "Web Development", icon: Globe, color: "#34D399" },
-  { id: "mobile", label: "Mobile App", icon: Smartphone, color: "#60A5FA" },
-  { id: "ai", label: "AI Solutions", icon: Sparkles, color: "#C4B5FD" },
-  { id: "automation", label: "Automation", icon: Workflow, color: "#FF9A6B" },
-  { id: "branding", label: "Branding", icon: PenTool, color: "#FF8FB4" },
-  { id: "custom", label: "Custom Software", icon: Boxes, color: "#FFD23F" },
+  { id: "mobile", label: "Mobile App", icon: Smartphone, color: "#5EEAD4" },
+  { id: "ai", label: "AI Solutions", icon: Sparkles, color: "#99F6E4" },
+  { id: "automation", label: "Automation", icon: Workflow, color: "#6EE7B7" },
+  { id: "branding", label: "Branding", icon: PenTool, color: "#A7F3D0" },
+  { id: "custom", label: "Custom Software", icon: Boxes, color: "#6EE7B7" },
 ];
 
 const BUDGETS = ["$10k – $25k", "$25k – $50k", "$50k – $100k", "$100k+"];
@@ -129,7 +129,7 @@ export default function ContactClientForm() {
         highlight="future."
         highlightBg="var(--yolk)"
         description="Tell us what you're building. Four quick steps, under two minutes, straight to a real person on the team."
-        chips={[{ text: "Accepting new projects", bg: "#34D399" }, { text: "Reply < 24h", bg: "#FFD23F" }, { text: "NDA on request" }]}
+        chips={[{ text: "Accepting new projects", bg: "#34D399" }, { text: "Reply < 24h", bg: "#6EE7B7" }, { text: "NDA on request" }]}
         actions={
           <>
             <a href="#brief" className="btn btn-yolk !px-7 !py-5">
@@ -146,16 +146,16 @@ export default function ContactClientForm() {
             animate={{ opacity: 1, scale: 1, rotate: 6 }}
             whileHover={{ rotate: -4, scale: 1.05 }}
             transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.3 }}
-            className="relative border-[3px] border-[#0E0E10] bg-[var(--yolk)] p-5 shadow-[10px_10px_0_var(--shadow)]"
+            className="relative border border-[var(--edge)] bg-[var(--yolk)] p-5 soft-lg"
           >
-            <Spark size={40} color="#FF3D7F" className="spin-slow absolute -left-5 -top-5" />
+            <Spark size={40} color="#10B981" className="spin-slow absolute -left-5 -top-5" />
             <Image src="/images/logo-modified.png" alt="GenZDevWorks logo" width={320} height={320} priority className="h-40 w-40 object-contain lg:h-56 lg:w-56" />
           </motion.div>
         }
       />
 
       {/* Body */}
-      <div id="brief" className="scroll-mt-20 border-t-2 border-[var(--edge)] bg-[var(--paper)] px-5 py-16 sm:px-8 sm:py-24">
+      <div id="brief" className="scroll-mt-20 border-t border-[var(--edge)] bg-[var(--paper)] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Form */}
           <div className="lg:col-span-7">
@@ -163,9 +163,9 @@ export default function ContactClientForm() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, rotate: -1 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                className="panel-emerald halftone flex min-h-[460px] flex-col items-start justify-end border-2 border-[var(--edge)] p-8 shadow-[10px_10px_0_var(--shadow)] sm:p-12"
+                className="panel-emerald halftone flex min-h-[460px] flex-col items-start justify-end border border-[var(--edge)] p-8 soft-lg sm:p-12"
               >
-                <span className="grid h-16 w-16 place-items-center border-2 border-[#0E0E10] bg-[var(--yolk)] text-[#0E0E10]">
+                <span className="grid h-16 w-16 place-items-center border border-[var(--edge)] bg-[var(--yolk)] text-[#0A1F17]">
                   <Check size={32} strokeWidth={3} />
                 </span>
                 <h2 className="f-display mt-8 text-5xl sm:text-6xl">Brief received.</h2>
@@ -174,9 +174,9 @@ export default function ContactClientForm() {
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="border-2 border-[var(--edge)] bg-[var(--bg)] shadow-[10px_10px_0_var(--shadow)]">
+              <form onSubmit={handleSubmit} className="border border-[var(--edge)] bg-[var(--bg)] soft-lg">
                 {/* step tabs */}
-                <div className="grid grid-cols-4 border-b-2 border-[var(--edge)]">
+                <div className="grid grid-cols-4 border-b border-[var(--edge)]">
                   {STEPS.map((label, i) => {
                     const done = i < step;
                     const current = i === step;
@@ -186,8 +186,8 @@ export default function ContactClientForm() {
                         type="button"
                         disabled={i > step}
                         onClick={() => goTo(i)}
-                        className={`relative flex flex-col items-start gap-1 px-3 py-3 text-left transition-colors sm:px-5 sm:py-4 ${i > 0 ? "border-l-2 border-[var(--edge)]" : ""} ${
-                          current ? "bg-[var(--yolk)] text-[#0E0E10]" : done ? "bg-[var(--ink)] text-[var(--bg)]" : "text-[var(--sub)]"
+                        className={`relative flex flex-col items-start gap-1 px-3 py-3 text-left transition-colors sm:px-5 sm:py-4 ${i > 0 ? "border-l border-[var(--edge)]" : ""} ${
+                          current ? "bg-[var(--yolk)] text-[#0A1F17]" : done ? "bg-[var(--ink)] text-[var(--bg)]" : "text-[var(--sub)]"
                         }`}
                       >
                         <span className="label !text-[10px] opacity-70">{done ? "✓ done" : `Step ${i + 1}`}</span>
@@ -235,8 +235,8 @@ export default function ContactClientForm() {
                                   whileTap={{ scale: 0.95 }}
                                   onClick={() => toggleType(t.id)}
                                   aria-pressed={active}
-                                  className={`relative flex flex-col items-start gap-6 border-2 p-4 text-left transition-all duration-200 ${
-                                    active ? "-translate-x-0.5 -translate-y-0.5 border-[#0E0E10] text-[#0E0E10] shadow-[4px_4px_0_#0E0E10]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
+                                  className={`relative flex flex-col items-start gap-6 border p-4 text-left transition-all duration-200 ${
+                                    active ? "-translate-x-0.5 -translate-y-0.5 border-[var(--edge)] text-[#0A1F17] soft-sm" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
                                   }`}
                                   style={{ backgroundColor: active ? t.color : "transparent" }}
                                 >
@@ -277,7 +277,7 @@ export default function ContactClientForm() {
                   </AnimatePresence>
                 </div>
 
-                <div className="flex items-center justify-between border-t-2 border-[var(--edge)] p-4 sm:px-10 sm:py-5">
+                <div className="flex items-center justify-between border-t border-[var(--edge)] p-4 sm:px-10 sm:py-5">
                   <button
                     type="button"
                     onClick={() => goTo(Math.max(0, step - 1))}
@@ -303,8 +303,8 @@ export default function ContactClientForm() {
           {/* Side */}
           <aside className="flex flex-col gap-10 lg:sticky lg:top-28 lg:col-span-5 lg:h-fit">
             {/* receipt */}
-            <div className="relative -rotate-1 bg-[#FFFDF8] px-6 pb-8 pt-6 text-[#0E0E10] shadow-[6px_6px_0_var(--shadow)] [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),95%_100%,90%_calc(100%-10px),85%_100%,80%_calc(100%-10px),75%_100%,70%_calc(100%-10px),65%_100%,60%_calc(100%-10px),55%_100%,50%_calc(100%-10px),45%_100%,40%_calc(100%-10px),35%_100%,30%_calc(100%-10px),25%_100%,20%_calc(100%-10px),15%_100%,10%_calc(100%-10px),5%_100%,0_calc(100%-10px))]">
-              <div className="flex items-center justify-between border-b-2 border-dashed border-[#0E0E10]/40 pb-3">
+            <div className="relative -rotate-1 bg-[#FFFFFF] px-6 pb-8 pt-6 text-[#0A1F17] soft-md [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),95%_100%,90%_calc(100%-10px),85%_100%,80%_calc(100%-10px),75%_100%,70%_calc(100%-10px),65%_100%,60%_calc(100%-10px),55%_100%,50%_calc(100%-10px),45%_100%,40%_calc(100%-10px),35%_100%,30%_calc(100%-10px),25%_100%,20%_calc(100%-10px),15%_100%,10%_calc(100%-10px),5%_100%,0_calc(100%-10px))]">
+              <div className="flex items-center justify-between border-b border-dashed border-[var(--line)] pb-3">
                 <span className="f-display-narrow text-lg">YOUR BRIEF</span>
                 <span className="f-mono text-xs opacity-60">GENZDEVWORKS</span>
               </div>
@@ -315,7 +315,7 @@ export default function ContactClientForm() {
                 <ReceiptRow label="BUDGET" value={form.budget} />
                 <ReceiptRow label="TIMELINE" value={form.timeline} />
               </dl>
-              <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-[#0E0E10]/40 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-dashed border-[var(--line)] pt-3">
                 <span className="f-mono text-xs">STATUS</span>
                 <span className="f-mono text-xs font-semibold">{isSuccess ? "SENT ✓" : `STEP ${step + 1}/4`}</span>
               </div>
@@ -330,7 +330,7 @@ export default function ContactClientForm() {
                 <button
                   key={c.k}
                   onClick={() => copy(c.v, c.k)}
-                  className="group flex items-center justify-between gap-4 border-2 border-[var(--edge)] bg-[var(--bg)] px-5 py-4 text-left transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--shadow)]"
+                  className="group flex items-center justify-between gap-4 border border-[var(--edge)] bg-[var(--bg)] px-5 py-4 text-left transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:soft-glow"
                 >
                   <span className="f-display-narrow truncate text-lg text-[var(--ink)] sm:text-xl">{c.v}</span>
                   <span className={`label flex shrink-0 items-center gap-1.5 ${copied === c.k ? "text-[var(--accent)]" : "text-[var(--sub)]"}`}>
@@ -340,11 +340,11 @@ export default function ContactClientForm() {
                 </button>
               ))}
               <div className="grid grid-cols-2 gap-3">
-                <div className="border-2 border-[var(--edge)] p-4">
+                <div className="border border-[var(--edge)] p-4">
                   <span className="f-display text-2xl text-[var(--ink)] sm:text-3xl">&lt;24h</span>
                   <span className="label mt-1 block text-[var(--sub)]">Avg. reply</span>
                 </div>
-                <div className="border-2 border-[var(--edge)] p-4">
+                <div className="border border-[var(--edge)] p-4">
                   <span className="f-display text-2xl text-[var(--ink)] sm:text-3xl">Remote</span>
                   <span className="label mt-1 block text-[var(--sub)]">All time zones</span>
                 </div>
@@ -358,7 +358,7 @@ export default function ContactClientForm() {
                   href={s.link}
                   target={s.link.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="label border-2 border-[var(--edge)] px-4 py-2.5 text-[var(--ink)] transition-all hover:-translate-y-0.5 hover:border-[#0E0E10] hover:text-[#0E0E10]"
+                  className="label border border-[var(--edge)] px-4 py-2.5 text-[var(--ink)] transition-all hover:-translate-y-0.5 hover:border-[var(--edge)] hover:text-[#0A1F17]"
                   onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = s.color)}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "")}
                 >
@@ -370,7 +370,7 @@ export default function ContactClientForm() {
         </div>
       </div>
 
-      <div className="border-t-2 border-[var(--edge)]">
+      <div className="border-t border-[var(--edge)]">
         <FAQSection faqs={FAQS} title="Before you send it." />
       </div>
     </main>
@@ -381,7 +381,7 @@ function ReceiptRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-2">
       <dt className="shrink-0 opacity-60">{label}</dt>
-      <span aria-hidden className="mb-1 flex-1 border-b border-dotted border-[#0E0E10]/40" />
+      <span aria-hidden className="mb-1 flex-1 border-b border-dotted border-[var(--line)]" />
       <dd className="max-w-[60%] truncate text-right font-medium">{value || "—"}</dd>
     </div>
   );
@@ -400,8 +400,8 @@ function ChipGroup({ label, options, value, onPick }: { label: string; options: 
               type="button"
               onClick={() => onPick(o)}
               aria-pressed={active}
-              className={`f-mono border-2 px-4 py-2.5 text-[14px] font-medium transition-all duration-200 ${
-                active ? "-translate-y-0.5 border-[#0E0E10] bg-[var(--yolk)] text-[#0E0E10] shadow-[3px_3px_0_#0E0E10]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
+              className={`f-mono border px-4 py-2.5 text-[14px] font-medium transition-all duration-200 ${
+                active ? "-translate-y-0.5 border-[var(--edge)] bg-[var(--yolk)] text-[#0A1F17] soft-sm" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
               }`}
             >
               {o}
@@ -440,7 +440,7 @@ function BigInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete={type === "email" ? "email" : "name"}
-        className="f-display-narrow w-full border-b-[3px] border-[var(--edge)] bg-transparent pb-2 text-3xl text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--sub)]/30 focus:border-[var(--accent)] sm:text-4xl"
+        className="f-display-narrow w-full border-b border-[var(--edge)] bg-transparent pb-2 text-3xl text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--sub)]/30 focus:border-[var(--accent)] sm:text-4xl"
       />
     </div>
   );

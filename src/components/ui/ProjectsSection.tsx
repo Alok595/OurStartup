@@ -28,13 +28,13 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
   }, [initialProjects.length]);
 
   return (
-    <section className="relative border-t-2 border-[var(--edge)] bg-[var(--paper)] px-5 py-14 sm:px-8 sm:py-20">
+    <section className="relative border-t border-[var(--edge)] bg-[var(--paper)] px-5 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <Reveal>
               <p className="label flex items-center gap-2 text-[var(--sub)]">
-                <span className="inline-block h-3 w-3 bg-[var(--bubblegum)]" /> (02) Selected work
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--bubblegum)]" /> (02) Selected work
               </p>
             </Reveal>
             <h2 className="f-display mt-6 text-[11vw] text-[var(--ink)] sm:text-7xl lg:text-[6.2rem]">
@@ -56,7 +56,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => <ProjectCardSkeleton key={i} />)
           ) : projects.length === 0 ? (
-            <div className="col-span-full border-2 border-dashed border-[var(--line)] py-20 text-center text-[var(--sub)]">
+            <div className="col-span-full border border-dashed border-[var(--line)] py-20 text-center text-[var(--sub)]">
               New work landing soon.
             </div>
           ) : (

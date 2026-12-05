@@ -7,21 +7,21 @@ import { Reveal, Spark } from "@/components/ui/motion";
 type Capability = { id: string; tag: string; label: string; blurb: string; color: string; fg: string };
 
 const CAPS: Capability[] = [
-  { id: "web", tag: "websites", label: "Web Development", blurb: "Marketing sites, dashboards and web apps engineered for speed and SEO.", color: "#34D399", fg: "#0E0E10" },
-  { id: "mobile", tag: "mobile applications", label: "Mobile Applications", blurb: "iOS and Android products with fluid UI and offline support.", color: "#60A5FA", fg: "#0E0E10" },
-  { id: "ai", tag: "AI-powered solutions", label: "AI-Powered Solutions", blurb: "Copilots and retrieval pipelines that work quietly inside your product.", color: "#C4B5FD", fg: "#0E0E10" },
-  { id: "automation", tag: "automation", label: "Automation", blurb: "Resilient pipelines that remove manual, repetitive work.", color: "#FF9A6B", fg: "#0E0E10" },
-  { id: "branding", tag: "branding", label: "Branding", blurb: "Logo systems and design tokens that stay consistent everywhere.", color: "#FF8FB4", fg: "#0E0E10" },
-  { id: "custom", tag: "custom software", label: "Custom Software", blurb: "Bespoke systems shaped around how your team actually works.", color: "#FFD23F", fg: "#0E0E10" },
+  { id: "web", tag: "websites", label: "Web Development", blurb: "Marketing sites, dashboards and web apps engineered for speed and SEO.", color: "#34D399", fg: "#0A1F17" },
+  { id: "mobile", tag: "mobile applications", label: "Mobile Applications", blurb: "iOS and Android products with fluid UI and offline support.", color: "#5EEAD4", fg: "#0A1F17" },
+  { id: "ai", tag: "AI-powered solutions", label: "AI-Powered Solutions", blurb: "Copilots and retrieval pipelines that work quietly inside your product.", color: "#99F6E4", fg: "#0A1F17" },
+  { id: "automation", tag: "automation", label: "Automation", blurb: "Resilient pipelines that remove manual, repetitive work.", color: "#6EE7B7", fg: "#0A1F17" },
+  { id: "branding", tag: "branding", label: "Branding", blurb: "Logo systems and design tokens that stay consistent everywhere.", color: "#A7F3D0", fg: "#0A1F17" },
+  { id: "custom", tag: "custom software", label: "Custom Software", blurb: "Bespoke systems shaped around how your team actually works.", color: "#6EE7B7", fg: "#0A1F17" },
 ];
 
 const LEAD =
   "We are a technology-driven software agency helping startups, businesses, ambitious founders and forward-thinking enterprises build high-quality digital products.";
 
 const AUDIENCE = [
-  { label: "Startups", bg: "#FFD23F", rot: -4 },
-  { label: "Businesses", bg: "#34D399", rot: 3 },
-  { label: "Content creators", bg: "#FF8FB4", rot: -2 },
+  { label: "Startups", bg: "#6EE7B7", rot: 0 },
+  { label: "Businesses", bg: "#A7F3D0", rot: 0 },
+  { label: "Content creators", bg: "#99F6E4", rot: 0 },
 ];
 
 export default function IntroSection() {
@@ -31,25 +31,25 @@ export default function IntroSection() {
   const words = LEAD.split(" ");
 
   return (
-    <section id="about" className="relative border-t-2 border-[var(--edge)] bg-[var(--bg)] px-5 py-14 sm:px-8 sm:py-20">
+    <section id="about" className="relative border-t border-[var(--edge)] bg-[var(--bg)] px-5 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <div className="lg:sticky lg:top-28">
             <Reveal>
               <p className="label flex items-center gap-2 text-[var(--sub)]">
-                <span className="inline-block h-3 w-3 bg-[var(--accent)]" /> (01) Who we are
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" /> (01) Who we are
               </p>
             </Reveal>
             <div className="mt-8 flex flex-wrap gap-3 lg:flex-col lg:items-start">
               {AUDIENCE.map((a, i) => (
                 <motion.span
                   key={a.label}
-                  initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
-                  whileInView={{ opacity: 1, scale: 1, rotate: a.rot }}
-                  whileHover={{ rotate: 0, scale: 1.08 }}
+                  initial={{ opacity: 0, x: -24, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  whileHover={{ x: 6 }}
                   viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 260, damping: 15, delay: 0.1 + i * 0.08 }}
-                  className="label border-2 border-[#0E0E10] px-3 py-2 !text-[12px] text-[#0E0E10] shadow-[3px_3px_0_#0E0E10]"
+                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 + i * 0.1 }}
+                  className="label rounded-full px-4 py-2 !text-[11px] text-[#03120D]"
                   style={{ backgroundColor: a.bg }}
                 >
                   {a.label}
@@ -68,7 +68,7 @@ export default function IntroSection() {
             ))}
           </p>
 
-          <Reveal delay={0.1} className="mt-8 grid gap-8 border-t-2 border-[var(--edge)] pt-8 md:grid-cols-[auto_1fr]">
+          <Reveal delay={0.1} className="mt-8 grid gap-8 border-t border-[var(--edge)] pt-8 md:grid-cols-[auto_1fr]">
             <Spark size={44} color="var(--accent)" className="hidden md:block" />
             <p className="max-w-3xl text-xl leading-relaxed text-[var(--sub)] sm:text-2xl">
               Whether you need scalable enterprise systems, e-commerce platforms or sleek portfolio apps for content creators, we turn
@@ -118,24 +118,24 @@ function Tag({
       >
         <span
           aria-hidden
-          className="absolute inset-x-0 bottom-[0.08em] top-[0.18em] -rotate-1 transition-transform duration-200 group-hover:rotate-1"
+          className="absolute inset-x-0 bottom-[0.06em] top-[0.2em] origin-left rounded-md opacity-70 transition-all duration-500 ease-[var(--ease-out)] group-hover:opacity-100 group-hover:scale-x-[1.04]"
           style={{ backgroundColor: cap.color }}
         />
-        <span className="relative text-[#0E0E10]">{cap.tag}</span>
+        <span className="relative text-[#0A1F17]">{cap.tag}</span>
       </button>
       <AnimatePresence>
         {open && (
           <motion.span
             role="tooltip"
-            initial={{ opacity: 0, y: 8, rotate: -3 }}
-            animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.18 }}
-            className="pointer-events-none absolute left-1/2 top-full z-30 mt-3 block w-60 -translate-x-1/2 border-2 border-[#0E0E10] p-3 text-left shadow-[4px_4px_0_#0E0E10]"
+            className="pointer-events-none absolute left-1/2 top-full z-30 mt-3 block w-60 -translate-x-1/2 p-4 text-left soft-md"
             style={{ backgroundColor: cap.color }}
           >
-            <span className="label block !text-[10px] text-[#0E0E10]">{cap.label}</span>
-            <span className="mt-1 block text-[14px] font-medium leading-snug text-[#0E0E10]">{cap.blurb}</span>
+            <span className="label block !text-[10px] text-[#0A1F17]">{cap.label}</span>
+            <span className="mt-1 block text-[14px] font-medium leading-snug text-[#0A1F17]">{cap.blurb}</span>
           </motion.span>
         )}
       </AnimatePresence>

@@ -41,7 +41,7 @@ export default function PageHero({
           <div className="min-w-0">
             <Reveal>
               <p className="label flex items-center gap-2 text-[var(--sub)]">
-                <span className="inline-block h-3 w-3" style={{ backgroundColor: labelColor }} /> {label}
+                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: labelColor }} /> {label}
               </p>
             </Reveal>
             <h1 className="f-display mt-6 text-[13vw] uppercase text-[var(--ink)] sm:text-[10vw] lg:text-[7.4vw] 2xl:text-[112px]">
@@ -56,7 +56,7 @@ export default function PageHero({
                   initial={{ opacity: 0, rotate: -8, scale: 0.6 }}
                   animate={{ opacity: 1, rotate: -3, scale: 1 }}
                   transition={{ delay: 0.5, type: "spring", stiffness: 260, damping: 14 }}
-                  className="inline-block border-[3px] border-[var(--edge)] px-[0.14em] text-[#0E0E10] shadow-[6px_6px_0_var(--shadow)]"
+                  className="inline-block rounded-[0.2em] px-[0.14em] text-[#03120D] shadow-[0_24px_60px_-24px_rgba(5,150,105,0.55)]"
                   style={{ backgroundColor: highlightBg }}
                 >
                   {highlight}
@@ -75,7 +75,7 @@ export default function PageHero({
                 {chips.map((c) => (
                   <span
                     key={c.text}
-                    className={`label border-2 px-3 py-2 ${c.bg ? "border-[#0E0E10] text-[#0E0E10]" : "border-[var(--edge)] bg-[var(--paper)] text-[var(--ink)]"}`}
+                    className={`label border px-3 py-2 ${c.bg ? "border-[var(--edge)] text-[#0A1F17]" : "border-[var(--edge)] bg-[var(--paper)] text-[var(--ink)]"}`}
                     style={c.bg ? { backgroundColor: c.bg } : undefined}
                   >
                     {c.text}

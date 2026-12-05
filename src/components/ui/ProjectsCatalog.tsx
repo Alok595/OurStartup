@@ -92,7 +92,7 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
         chips={[
           { text: `${isLoading ? "…" : String(projects.length).padStart(2, "0")} projects` },
           ...(categories.length > 1 ? [{ text: `${categories.length - 1} categories`, bg: "#34D399" }] : []),
-          { text: "Built in-house", bg: "#FF8FB4" },
+          { text: "Built in-house", bg: "#A7F3D0" },
         ]}
         actions={
           <>
@@ -112,7 +112,7 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
 
       {/* Toolbar */}
       {!isLoading && projects.length > 0 && (
-        <div className="sticky top-16 z-40 border-y-2 border-[var(--edge)] bg-[var(--paper)] sm:top-[72px]">
+        <div className="sticky top-16 z-40 border-y border-[var(--edge)] bg-[var(--paper)] sm:top-[72px]">
           <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-5 py-3 sm:px-8">
             <div className="no-scrollbar flex flex-1 gap-2 overflow-x-auto" data-lenis-prevent>
               {categories.map((cat) => {
@@ -122,8 +122,8 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
                     key={cat}
                     onClick={() => setFilter(cat)}
                     aria-pressed={active}
-                    className={`label relative flex shrink-0 items-center gap-2 border-2 px-3 py-2 transition-colors ${
-                      active ? "border-[#0E0E10] text-[#0E0E10]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
+                    className={`label relative flex shrink-0 items-center gap-2 border px-3 py-2 transition-colors ${
+                      active ? "border-[var(--edge)] text-[#0A1F17]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--edge)]"
                     }`}
                   >
                     {active && (
@@ -135,14 +135,14 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
                 );
               })}
             </div>
-            <div className="hidden shrink-0 border-2 border-[var(--edge)] sm:flex">
+            <div className="hidden shrink-0 border border-[var(--edge)] sm:flex">
               {(["small", "medium", "large"] as const).map((size, i) => (
                 <button
                   key={size}
                   onClick={() => setLayout(size)}
                   aria-label={`${size} grid`}
                   aria-pressed={layout === size}
-                  className={`grid h-9 w-9 place-items-center transition-colors ${i > 0 ? "border-l-2 border-[var(--edge)]" : ""} ${
+                  className={`grid h-9 w-9 place-items-center transition-colors ${i > 0 ? "border-l border-[var(--edge)]" : ""} ${
                     layout === size ? "bg-[var(--ink)] text-[var(--bg)]" : "text-[var(--ink)] hover:bg-[var(--line)]"
                   }`}
                 >
@@ -163,7 +163,7 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
           {isLoading ? (
             Array.from({ length: 6 }).map((_, i) => <ProjectCardSkeleton key={i} />)
           ) : filtered.length === 0 ? (
-            <div className="col-span-full flex flex-col items-center gap-4 border-2 border-dashed border-[var(--line)] py-20 text-center text-[var(--sub)]">
+            <div className="col-span-full flex flex-col items-center gap-4 border border-dashed border-[var(--line)] py-20 text-center text-[var(--sub)]">
               <p>
                 Nothing in <strong className="text-[var(--ink)]">&ldquo;{filter}&rdquo;</strong> yet.
               </p>
@@ -190,7 +190,7 @@ export default function ProjectsCatalog({ initialProjects = [] }: { initialProje
         </div>
       </div>
 
-      <div className="border-t-2 border-[var(--edge)]">
+      <div className="border-t border-[var(--edge)]">
         <FAQSection faqs={PROJECTS_FAQS} title="How projects run." />
       </div>
     </main>

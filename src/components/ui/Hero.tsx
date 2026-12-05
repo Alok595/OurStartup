@@ -19,8 +19,8 @@ const SLIDES: Slide[] = [
     word: "ERPs",
     tag: "ERP Systems",
     line: "Billing, stock, repairs and staff in one place — fully customisable ERPs like TechKhata for mobile shops and Star Pharma for pharmacies. Free trial available.",
-    bg: "#CCFF2E",
-    fg: "#0E0E10",
+    bg: "#A7F3D0",
+    fg: "#03120D",
   },
   {
     word: "websites",
@@ -33,36 +33,36 @@ const SLIDES: Slide[] = [
     word: "apps",
     tag: "Mobile Applications",
     line: "iOS and Android products with fluid UI, offline support and analytics baked in from day one — not bolted on after launch.",
-    bg: "#1E40AF",
-    fg: "#FFFFFF",
+    bg: "#064E3B",
+    fg: "#ECFDF5",
   },
   {
     word: "AI tools",
     tag: "AI-Powered Solutions",
     line: "Copilots, retrieval pipelines and model integrations designed around real workflows, with guardrails your team can trust.",
-    bg: "#7C3AED",
+    bg: "#0D9488",
     fg: "#FFFFFF",
   },
   {
     word: "robots",
     tag: "Automation",
     line: "We map your busywork and replace it with resilient pipelines — internal tools, integrations and workflows that just run.",
-    bg: "#FF5A1F",
-    fg: "#0E0E10",
+    bg: "#34D399",
+    fg: "#03120D",
   },
   {
     word: "brands",
     tag: "Branding",
     line: "Logo systems, design tokens and brand guidelines that stay consistent from the pitch deck to the product itself.",
-    bg: "#FF3D7F",
-    fg: "#0E0E10",
+    bg: "#047857",
+    fg: "#ECFDF5",
   },
   {
     word: "software",
     tag: "Custom Software",
     line: "When off-the-shelf stops fitting, we design and build bespoke systems that scale with your team, not against it.",
-    bg: "#FFD23F",
-    fg: "#0E0E10",
+    bg: "#6EE7B7",
+    fg: "#03120D",
   },
 ];
 
@@ -103,19 +103,24 @@ export default function Hero() {
       }}
       className="relative flex flex-col overflow-hidden sm:min-h-[min(100svh,880px)] bg-[var(--bg)] pt-24 sm:pt-28"
     >
-      <div aria-hidden className="ruled pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_30%_40%,#000_20%,transparent_75%)]" />
+      <div aria-hidden className="ruled pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_30%_40%,#000_20%,transparent_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="aurora left-[-10%] top-[-20%] h-[55vw] w-[55vw] max-h-[720px] max-w-[720px] bg-[#34D399] opacity-[0.22] dark:opacity-[0.18]" />
+        <div className="aurora right-[-15%] top-[10%] h-[45vw] w-[45vw] max-h-[620px] max-w-[620px] bg-[#059669] opacity-[0.16] [animation-delay:-6s] [animation-duration:22s]" />
+        <div className="aurora bottom-[-25%] left-[30%] h-[40vw] w-[40vw] max-h-[560px] max-w-[560px] bg-[#5EEAD4] opacity-[0.14] [animation-delay:-11s] [animation-duration:26s]" />
+      </div>
 
       {/* Stickers — drag them around, they're just for fun */}
-      <Sticker drag={sectionRef} x={sx} y={sy} depth={40} className="right-[1.5%] top-[60%] hidden rotate-[6deg] lg:block" bg="#FFD23F">
-        <span className="label !text-[11px] text-[#0E0E10]">100% hand-coded</span>
+      <Sticker drag={sectionRef} x={sx} y={sy} depth={40} className="right-[1.5%] top-[60%] hidden rotate-[6deg] lg:block" bg="#A7F3D0">
+        <span className="label !text-[11px] text-[#03120D]">100% hand-coded</span>
       </Sticker>
       <Sticker drag={sectionRef} x={sx} y={sy} depth={-55} className="right-[25%] top-[14%] hidden -rotate-[6deg] xl:block" bg="#34D399">
-        <span className="label !text-[11px] text-[#0E0E10]">IIT engineers</span>
+        <span className="label !text-[11px] text-[#03120D]">IIT engineers</span>
       </Sticker>
-      <Sticker drag={sectionRef} x={sx} y={sy} depth={70} className="right-[23%] top-[60%] hidden rotate-[-4deg] lg:block" bg="#0E0E10">
+      <Sticker drag={sectionRef} x={sx} y={sy} depth={70} className="right-[23%] top-[60%] hidden rotate-[-4deg] lg:block" bg="#03120D">
         <span className="flex items-center gap-2">
-          <Spark size={14} color="#FFD23F" />
-          <span className="label !text-[11px] text-[#F3EFE6]">reply &lt; 24h</span>
+          <Spark size={14} color="#34D399" />
+          <span className="label !text-[11px] text-[#ECFDF5]">reply &lt; 24h</span>
         </span>
       </Sticker>
       <motion.div
@@ -123,7 +128,7 @@ export default function Hero() {
         style={{ x: sparkX, y: sparkY }}
         className="pointer-events-none absolute right-[2.5%] top-[13%] z-20 hidden lg:block"
       >
-        <Spark size={58} color="var(--bubblegum)" className="spin-slow" />
+        <Spark size={46} color="var(--mint)" className="spin-slow opacity-80" />
       </motion.div>
 
       {/* Poster that swaps its drawing with the rotating word */}
@@ -146,21 +151,21 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mb-8 flex flex-wrap items-center gap-3"
         >
-          <span className="flex items-center gap-2 border-2 border-[var(--edge)] bg-[var(--paper)] px-3 py-1.5">
+          <span className="glass flex items-center gap-2 rounded-full px-3.5 py-1.5">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 animate-ping bg-[var(--emerald)] opacity-70" />
-              <span className="relative h-2 w-2 bg-[var(--emerald)]" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-[var(--emerald)] opacity-70" />
+              <span className="relative h-2 w-2 rounded-full bg-[var(--emerald)]" />
             </span>
             <span className="label text-[var(--ink)]">Booking new projects</span>
           </span>
           <span className="label text-[var(--sub)]">Software studio — India → everywhere</span>
           <Link
             href="/erp"
-            className="group flex items-center gap-2 border-2 border-[#0E0E10] bg-[var(--lime)] px-3 py-1.5 text-[#0E0E10] shadow-[3px_3px_0_var(--shadow)] transition-transform hover:-translate-y-0.5"
+            className="group flex items-center gap-2 rounded-full border border-[#34D399]/40 bg-[#34D399]/12 py-1 pl-1 pr-3.5 text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#34D399]/20"
           >
-            <span className="label !text-[10px] bg-[#0E0E10] px-1.5 py-0.5 text-[var(--lime)]">New</span>
-            <span className="label text-[#0E0E10]">ERP systems — free trial</span>
-            <Arrow size={12} />
+            <span className="label !text-[10px] rounded-full [background:var(--grad)] px-2 py-1 text-white">New</span>
+            <span className="label text-[var(--ink)]">ERP systems — free trial</span>
+            <Arrow size={12} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </motion.div>
 
@@ -168,7 +173,7 @@ export default function Hero() {
           <SplitWords text="We build" onMount delay={0.1} />
           <span className="mt-[0.06em] block">
             <span
-              className="relative inline-flex h-[1.02em] items-center overflow-hidden border-[3px] border-[var(--edge)] px-[0.14em] align-bottom shadow-[6px_6px_0_var(--shadow)] transition-colors duration-500"
+              className="relative inline-flex h-[1.04em] items-center overflow-hidden rounded-[0.22em] px-[0.16em] align-bottom shadow-[0_24px_60px_-24px_rgba(5,150,105,0.55)] transition-colors duration-700"
               style={{ backgroundColor: slide.bg, color: slide.fg }}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
@@ -176,10 +181,10 @@ export default function Hero() {
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={slide.word}
-                  initial={{ y: "105%", rotate: 4 }}
-                  animate={{ y: "0%", rotate: 0 }}
-                  exit={{ y: "-105%", rotate: -4 }}
-                  transition={{ duration: 0.6, ease: [0.7, 0, 0.2, 1] }}
+                  initial={{ y: "100%", opacity: 0, filter: "blur(10px)" }}
+                  animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                  exit={{ y: "-100%", opacity: 0, filter: "blur(10px)" }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block whitespace-nowrap pb-[0.06em]"
                 >
                   {slide.word}
@@ -192,8 +197,8 @@ export default function Hero() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: paused ? 0 : 1 }}
                 transition={{ duration: paused ? 0.2 : DURATION / 1000, ease: "linear" }}
-                className="absolute bottom-0 left-0 h-[5px] w-full origin-left"
-                style={{ backgroundColor: slide.fg, opacity: 0.55 }}
+                className="absolute bottom-0 left-0 h-[3px] w-full origin-left"
+                style={{ backgroundColor: slide.fg, opacity: 0.35 }}
               />
             </span>
           </span>
@@ -203,7 +208,7 @@ export default function Hero() {
               initial={{ opacity: 0, rotate: -8, scale: 0.6 }}
               animate={{ opacity: 1, rotate: -4, scale: 1 }}
               transition={{ delay: 0.55, type: "spring", stiffness: 260, damping: 14 }}
-              className="f-serif inline-block text-[1.12em] text-[var(--accent)]"
+              className="f-serif text-grad inline-block pr-[0.08em] text-[1.12em]"
             >
               pop.
             </motion.span>
@@ -218,8 +223,8 @@ export default function Hero() {
                   key={s.word}
                   onClick={() => setI(idx)}
                   aria-label={`Show ${s.tag}`}
-                  className="h-3 border-2 border-[var(--edge)] transition-all duration-300"
-                  style={{ width: idx === i ? 36 : 12, backgroundColor: idx === i ? s.bg : "transparent" }}
+                  className="h-2 rounded-full transition-all duration-500 ease-[var(--ease-out)]"
+                  style={{ width: idx === i ? 36 : 8, backgroundColor: idx === i ? "var(--accent)" : "var(--edge)" }}
                 />
               ))}
               <span className="label ml-2 text-[var(--sub)]">
@@ -230,10 +235,10 @@ export default function Hero() {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={slide.tag}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35 }}
+                  initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="max-w-xl text-lg leading-snug text-[var(--sub)] sm:text-xl"
                 >
                   {slide.line}
@@ -268,12 +273,12 @@ export default function Hero() {
       </div>
 
       {/* Tilted ticker */}
-      <div className="relative z-10 mt-10 -mx-4 mb-8 -rotate-[2deg] border-y-[3px] border-[var(--edge)] bg-[var(--yolk)] py-3 text-[#0E0E10] sm:mt-14">
+      <div className="relative z-10 mt-10 mb-6 border-y border-[var(--line)] py-5 text-[var(--ink)] sm:mt-14">
         <Marquee speed={32}>
           {TICKER.map((t) => (
             <span key={t} className="flex items-center gap-6 pr-6">
-              <span className="f-display-narrow whitespace-nowrap text-2xl uppercase sm:text-3xl">{t}</span>
-              <Spark size={20} color="#0E0E10" />
+              <span className="f-display-narrow whitespace-nowrap text-2xl text-[var(--sub)] transition-colors duration-300 hover:text-[var(--ink)] sm:text-3xl">{t}</span>
+              <Spark size={14} color="var(--accent)" />
             </span>
           ))}
         </Marquee>
@@ -312,7 +317,7 @@ function Sticker({
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.8 }}
-        className="cursor-grab border-2 border-[#0E0E10] px-4 py-3 shadow-[4px_4px_0_#0E0E10]"
+        className="cursor-grab rounded-full px-4 py-2.5 soft-md !rounded-full"
         style={{ backgroundColor: bg }}
       >
         {children}

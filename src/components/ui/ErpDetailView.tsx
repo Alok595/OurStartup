@@ -10,7 +10,7 @@ import { ERP_CUSTOMISE, erpCta, erpDemoLink, erpImages, splitErpTitle } from "@/
 import type { ProjectItem } from "@/lib/portfolio";
 
 export default function ErpDetailView({ erp, others }: { erp: ProjectItem; others: ProjectItem[] }) {
-  const color = erp.color || "#4F46E5";
+  const color = erp.color || "#059669";
   const fg = inkOn(color);
   const { brand, name } = splitErpTitle(erp.title);
   const cta = erpCta(erp);
@@ -56,11 +56,11 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[150] flex items-center justify-center bg-[#0E0E10]/95 p-4 sm:p-12"
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-[#0A1F17]/95 p-4 sm:p-12"
             onClick={() => setLightbox(null)}
             data-lenis-prevent
           >
-            <button onClick={() => setLightbox(null)} aria-label="Close image" className="absolute right-5 top-5 grid h-11 w-11 place-items-center border-2 border-white bg-[#0E0E10] text-white hover:bg-[var(--yolk)] hover:text-[#0E0E10]">
+            <button onClick={() => setLightbox(null)} aria-label="Close image" className="absolute right-5 top-5 grid h-11 w-11 place-items-center border border-white bg-[#0A1F17] text-white hover:bg-[var(--yolk)] hover:text-[#0A1F17]">
               <X size={20} />
             </button>
             {count > 1 && (
@@ -71,7 +71,7 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                     e.stopPropagation();
                     setLightbox((i) => ((i ?? 0) - 1 + count) % count);
                   }}
-                  className="absolute left-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border-2 border-white bg-[#0E0E10] text-white hover:bg-[var(--yolk)] hover:text-[#0E0E10] sm:left-8"
+                  className="absolute left-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-white bg-[#0A1F17] text-white hover:bg-[var(--yolk)] hover:text-[#0A1F17] sm:left-8"
                 >
                   <ChevronLeft size={22} />
                 </button>
@@ -81,7 +81,7 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                     e.stopPropagation();
                     setLightbox((i) => ((i ?? 0) + 1) % count);
                   }}
-                  className="absolute right-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border-2 border-white bg-[#0E0E10] text-white hover:bg-[var(--yolk)] hover:text-[#0E0E10] sm:right-8"
+                  className="absolute right-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-white bg-[#0A1F17] text-white hover:bg-[var(--yolk)] hover:text-[#0A1F17] sm:right-8"
                 >
                   <ChevronRight size={22} />
                 </button>
@@ -97,7 +97,7 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="max-h-full max-w-full border-2 border-white object-contain"
+                className="max-h-full max-w-full border border-white object-contain"
               />
             </AnimatePresence>
             <span className="label absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70">
@@ -117,11 +117,11 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
           <div className="mt-8 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="label border-2 border-[#0E0E10] px-2.5 py-1.5 !text-[10px]" style={{ backgroundColor: color, color: fg }}>
+                <span className="label border border-[var(--edge)] px-2.5 py-1.5 !text-[10px]" style={{ backgroundColor: color, color: fg }}>
                   {erp.category || "ERP System"}
                 </span>
-                {erp.freeTrial && <span className="label border-2 border-[#0E0E10] bg-[var(--yolk)] px-2.5 py-1.5 !text-[10px] text-[#0E0E10]">Free trial</span>}
-                <span className="label border-2 border-[#0E0E10] bg-[#FF8FB4] px-2.5 py-1.5 !text-[10px] text-[#0E0E10]">Fully customisable</span>
+                {erp.freeTrial && <span className="label border border-[var(--edge)] bg-[var(--yolk)] px-2.5 py-1.5 !text-[10px] text-[#0A1F17]">Free trial</span>}
+                <span className="label border border-[var(--edge)] bg-[#A7F3D0] px-2.5 py-1.5 !text-[10px] text-[#0A1F17]">Fully customisable</span>
               </div>
               {brand && <p className="label mt-6 text-[var(--sub)]">{brand}</p>}
               <motion.h1
@@ -136,9 +136,9 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
             </div>
 
             <div className="flex flex-col justify-end gap-4 lg:col-span-5">
-              <dl className="grid grid-cols-2 border-l-2 border-t-2 border-[var(--edge)]">
+              <dl className="grid grid-cols-2 border-l border-t border-[var(--edge)]">
                 {meta.map((m) => (
-                  <div key={m.label} className="border-b-2 border-r-2 border-[var(--edge)] p-4">
+                  <div key={m.label} className="border-b border-r border-[var(--edge)] p-4">
                     <dt className="label text-[var(--sub)]">{m.label}</dt>
                     <dd className="mt-1 font-semibold text-[var(--ink)]">{m.value}</dd>
                   </div>
@@ -165,12 +165,12 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
       {/* -------------------------------------------------------- showcase */}
       <section className="px-5 pt-12 sm:px-8 sm:pt-16">
         <div className="mx-auto max-w-[1400px]">
-          <div className="overflow-hidden border-[3px] border-[#0E0E10] bg-[#FFFDF8] shadow-[10px_10px_0_#0E0E10]">
-            <div className="flex items-center gap-1.5 border-b-[3px] border-[#0E0E10] px-3 py-2" style={{ backgroundColor: color, color: fg }}>
-              {["#FF5A1F", "#FFD23F", "#34D399"].map((c) => (
-                <span key={c} className="h-3 w-3 border-2 border-[#0E0E10]" style={{ backgroundColor: c }} />
+          <div className="overflow-hidden border border-[var(--edge)] bg-[#FFFFFF] soft-lg">
+            <div className="flex items-center gap-1.5 border-b border-[var(--edge)] px-3 py-2" style={{ backgroundColor: color, color: fg }}>
+              {["#10B981", "#6EE7B7", "#34D399"].map((c) => (
+                <span key={c} className="h-3 w-3 border border-[var(--edge)]" style={{ backgroundColor: c }} />
               ))}
-              <span className="f-mono ml-3 truncate border-2 border-[#0E0E10] bg-[#FFFDF8] px-2 py-0.5 text-[11px] text-[#0E0E10]">{hostOf(erp.liveUrl)}</span>
+              <span className="f-mono ml-3 truncate border border-[var(--edge)] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#0A1F17]">{hostOf(erp.liveUrl)}</span>
               {count > 0 && (
                 <span className="label ml-auto !text-[10px]">
                   Screen {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
@@ -191,7 +191,7 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                     className="block h-auto max-h-[78vh] w-full object-contain object-top"
                   />
                 </AnimatePresence>
-                <span className="label absolute bottom-4 right-4 flex items-center gap-2 border-2 border-[#0E0E10] bg-[#FFFDF8] px-3 py-2 text-[#0E0E10] opacity-0 shadow-[3px_3px_0_#0E0E10] transition-opacity group-hover:opacity-100">
+                <span className="label absolute bottom-4 right-4 flex items-center gap-2 border border-[var(--edge)] bg-[#FFFFFF] px-3 py-2 text-[#0A1F17] opacity-0 soft-sm transition-opacity group-hover:opacity-100">
                   <Maximize2 size={12} /> View full size
                 </span>
               </button>
@@ -210,13 +210,13 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                   type="button"
                   onClick={() => setActive(i)}
                   aria-label={`Show screen ${i + 1}`}
-                  className={`relative w-40 shrink-0 overflow-hidden border-[3px] transition-all sm:w-52 ${
-                    i === active ? "-translate-y-1 border-[#0E0E10] shadow-[5px_5px_0_#0E0E10]" : "border-[var(--line)] opacity-70 hover:opacity-100"
+                  className={`relative w-40 shrink-0 overflow-hidden border transition-all sm:w-52 ${
+                    i === active ? "-translate-y-1 border-[var(--edge)] soft-md" : "border-[var(--line)] opacity-70 hover:opacity-100"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover object-left-top" />
-                  <span className="label absolute left-1.5 top-1.5 border border-[#0E0E10] bg-[#FFFDF8] px-1.5 !text-[9px] text-[#0E0E10]">
+                  <span className="label absolute left-1.5 top-1.5 border border-[var(--edge)] bg-[#FFFFFF] px-1.5 !text-[9px] text-[#0A1F17]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </button>
@@ -245,9 +245,9 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: (i % 4) * 0.06, ease: EASE }}
                   whileHover={{ y: -4 }}
-                  className="flex items-start gap-3 border-2 border-[#0E0E10] bg-[#FFFDF8] p-5 text-[#0E0E10] shadow-[4px_4px_0_#0E0E10]"
+                  className="flex items-start gap-3 border border-[var(--edge)] bg-[#FFFFFF] p-5 text-[#0A1F17] soft-sm"
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center border-2 border-[#0E0E10] f-mono text-[11px]" style={{ backgroundColor: color, color: fg }}>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-[var(--edge)] f-mono text-[11px]" style={{ backgroundColor: color, color: fg }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="f-display-narrow text-lg uppercase leading-tight">{f}</span>
@@ -263,9 +263,9 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
         <section className="px-5 pt-20 sm:px-8 sm:pt-28">
           <div className={`mx-auto grid max-w-[1400px] gap-8 ${story.length > 1 ? "lg:grid-cols-3" : ""}`}>
             {story.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.08} className="border-t-[3px] border-[var(--edge)] pt-5">
+              <Reveal key={s.label} delay={i * 0.08} className="border-t border-[var(--edge)] pt-5">
                 <p className="label flex items-center gap-2 text-[var(--sub)]">
-                  <span className="inline-block h-3 w-3" style={{ backgroundColor: color }} /> {s.label}
+                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} /> {s.label}
                 </p>
                 <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-[var(--ink)]">{s.text}</p>
               </Reveal>
@@ -279,12 +279,12 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
         <section className="px-5 pt-16 sm:px-8">
           <div className="mx-auto flex max-w-[1400px] flex-wrap gap-2">
             {erp.impact?.map((m) => (
-              <span key={m} className="label flex items-center gap-2 border-2 border-[#0E0E10] bg-[var(--lime)] px-3 py-2 text-[#0E0E10]">
-                <Spark size={12} color="#0E0E10" /> {m}
+              <span key={m} className="label flex items-center gap-2 border border-[var(--edge)] bg-[var(--lime)] px-3 py-2 text-[#0A1F17]">
+                <Spark size={12} color="#0A1F17" /> {m}
               </span>
             ))}
             {erp.services?.map((s) => (
-              <span key={s} className="label border-2 border-[var(--edge)] bg-[var(--paper)] px-3 py-2 text-[var(--ink)]">
+              <span key={s} className="label border border-[var(--edge)] bg-[var(--paper)] px-3 py-2 text-[var(--ink)]">
                 {s}
               </span>
             ))}
@@ -293,7 +293,7 @@ export default function ErpDetailView({ erp, others }: { erp: ProjectItem; other
       )}
 
       {/* ------------------------------------------------------- customise */}
-      <section className="mt-20 border-y-2 border-[var(--edge)] bg-[var(--navy)] px-5 py-16 text-[#F3F4FA] sm:mt-28 sm:px-8 sm:py-20">
+      <section className="mt-20 border-y border-[var(--edge)] bg-[var(--navy)] px-5 py-16 text-[#F0FDF4] sm:mt-28 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="label text-[var(--lime)]">Make it yours</p>

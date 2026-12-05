@@ -23,32 +23,34 @@ export default function FAQSection({ faqs, title = "Frequently asked" }: { faqs:
         </p>
       </Reveal>
 
-      <div className="border-t-2 border-[var(--edge)] lg:col-span-8">
+      <div className="flex flex-col gap-3 lg:col-span-8">
         {faqs.map((faq, i) => {
           const isOpen = open === i;
           return (
-            <div key={faq.q} className="relative border-b-2 border-[var(--edge)]">
-              <motion.span
-                aria-hidden
-                initial={false}
-                animate={{ scaleY: isOpen ? 1 : 0 }}
-                transition={{ duration: 0.3 }}
-                className="absolute left-0 top-0 h-full w-1.5 origin-top bg-[var(--accent)]"
-              />
+            <motion.div
+              key={faq.q}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ duration: 0.7, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className={`relative rounded-2xl border transition-all duration-500 ease-[var(--ease-out)] ${
+                isOpen ? "border-[var(--line)] bg-[var(--paper)] soft-md" : "border-[var(--line)] bg-transparent hover:bg-[var(--paper)]"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="group flex w-full items-center gap-5 py-6 pl-5 pr-1 text-left sm:pl-7"
+                className="group flex w-full items-center gap-5 px-5 py-5 text-left sm:px-7 sm:py-6"
               >
-                <span className="label text-[var(--sub)]">{String(i + 1).padStart(2, "0")}</span>
+                <span className={`label transition-colors duration-300 ${isOpen ? "text-[var(--accent)]" : "text-[var(--sub)]"}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-lg font-semibold text-[var(--ink)] transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">{faq.q}</span>
                 <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center border-2 border-[var(--edge)] transition-colors duration-300 ${
-                    isOpen ? "bg-[var(--yolk)] text-[#0E0E10]" : "text-[var(--ink)]"
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-500 ease-[var(--ease-out)] ${
+                    isOpen ? "text-white [background:var(--grad)] shadow-[0_8px_20px_-6px_rgba(5,150,105,0.6)]" : "border border-[var(--edge)] text-[var(--ink)] group-hover:border-[var(--accent)]"
                   }`}
                 >
-                  <motion.svg animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.3 }} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square">
+                  <motion.svg animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <path d="M12 4v16M4 12h16" />
                   </motion.svg>
                 </span>
@@ -59,14 +61,21 @@ export default function FAQSection({ faqs, title = "Frequently asked" }: { faqs:
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-2xl pb-7 pl-[3.6rem] pr-4 text-[16px] leading-relaxed text-[var(--sub)] sm:pl-[4.1rem]">{faq.a}</p>
+                    <motion.p
+                      initial={{ y: -8, filter: "blur(4px)" }}
+                      animate={{ y: 0, filter: "blur(0px)" }}
+                      transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      className="max-w-2xl pb-7 pl-[3.6rem] pr-6 text-[16px] leading-relaxed text-[var(--sub)] sm:pl-[4.6rem]"
+                    >
+                      {faq.a}
+                    </motion.p>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           );
         })}
       </div>

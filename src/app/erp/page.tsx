@@ -56,7 +56,7 @@ export default async function Page() {
         }}
       />
       <ErpPage erps={erps} />
-      <div className="border-t-2 border-[var(--edge)]">
+      <div className="border-t border-[var(--edge)]">
         <FAQSection faqs={ERP_FAQS} title="ERP questions, answered." />
       </div>
     </main>

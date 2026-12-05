@@ -43,7 +43,7 @@ export default function AboutPage() {
         }}
       />
       <AboutSection />
-      <div className="w-full border-t-2 border-[var(--edge)] bg-[var(--bg)]">
+      <div className="w-full border-t border-[var(--edge)] bg-[var(--bg)]">
         <FAQSection faqs={ABOUT_FAQS} title="About us, answered." />
       </div>
     </main>

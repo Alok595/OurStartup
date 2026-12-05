@@ -7,8 +7,8 @@ import { motion } from "framer-motion";
 import { Arrow, Marquee, Spark } from "@/components/ui/motion";
 
 const TILES = [
-  { ch: "4", bg: "#FFD23F", rot: -8 },
-  { ch: "0", bg: "#FF3D7F", rot: 5 },
+  { ch: "4", bg: "#6EE7B7", rot: -8 },
+  { ch: "0", bg: "#10B981", rot: 5 },
   { ch: "4", bg: "#34D399", rot: -3 },
 ];
 
@@ -35,7 +35,7 @@ export default function NotFound() {
               whileHover={{ rotate: 0, scale: 1.05 }}
               whileDrag={{ scale: 1.12, cursor: "grabbing" }}
               transition={{ type: "spring", stiffness: 180, damping: 12, delay: i * 0.12 }}
-              className="f-display grid h-[30vw] w-[24vw] max-h-64 max-w-52 cursor-grab place-items-center border-[3px] border-[#0E0E10] text-[22vw] text-[#0E0E10] shadow-[8px_8px_0_#0E0E10] sm:text-[11rem]"
+              className="f-display grid h-[30vw] w-[24vw] max-h-64 max-w-52 cursor-grab place-items-center border-[3px] border-[var(--edge)] text-[22vw] text-[#0A1F17] soft-lg sm:text-[11rem]"
               style={{ backgroundColor: t.bg }}
             >
               {t.ch}
@@ -64,12 +64,12 @@ export default function NotFound() {
         </motion.div>
       </div>
 
-      <div className="relative border-y-[3px] border-[var(--edge)] bg-[#0E0E10] py-3 text-[#F3EFE6]">
+      <div className="relative border-y-[3px] border-[var(--edge)] bg-[#0A1F17] py-3 text-[#ECFDF5]">
         <Marquee speed={24}>
           {Array.from({ length: 6 }).map((_, i) => (
             <span key={i} className="flex items-center gap-6 pr-6">
               <span className="f-display whitespace-nowrap text-3xl">Lost & found</span>
-              <Spark size={18} color="#FFD23F" />
+              <Spark size={18} color="#6EE7B7" />
             </span>
           ))}
         </Marquee>

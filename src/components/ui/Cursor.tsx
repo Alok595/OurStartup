@@ -83,7 +83,7 @@ export default function Cursor() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-7 w-7 border-2 border-[var(--yolk)] opacity-0 mix-blend-difference [@media(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-7 w-7 border border-[var(--yolk)] opacity-0 mix-blend-difference [@media(pointer:fine)]:block"
         style={{ transition: "opacity 200ms" }}
       />
       <div

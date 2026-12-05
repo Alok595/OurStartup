@@ -21,40 +21,41 @@ export default function Footer() {
   if (isAdminRoute(pathname)) return null;
 
   return (
-    <footer className="panel-cobalt halftone relative overflow-hidden border-t-2 border-[var(--edge)]">
+    <footer className="panel-emerald halftone relative overflow-hidden !rounded-none !rounded-t-[40px]">
+      <div aria-hidden className="aurora right-[-10%] top-[-20%] h-[60%] w-[45%] bg-[#34D399] opacity-30" />
+      <div aria-hidden className="aurora bottom-[-30%] left-[-10%] h-[60%] w-[50%] bg-black opacity-30 [animation-delay:-8s]" />
       {/* Running headline */}
-      <div className="border-b border-white/15 py-4 sm:py-6">
+      <div className="relative border-b border-white/15 py-5 sm:py-8">
         <Marquee speed={38}>
           {Array.from({ length: 4 }).map((_, i) => (
             <span key={i} className="flex items-center gap-8 pr-8">
-              <span className="f-display whitespace-nowrap text-[13vw] sm:text-[7vw]">Let&apos;s talk</span>
-              <Spark size={56} color="#FFD23F" className="spin-slow shrink-0" />
+              <span className="f-display whitespace-nowrap text-[13vw] sm:text-[6.5vw]">Let&apos;s talk</span>
+              <Spark size={40} color="#A7F3D0" className="spin-slow shrink-0" />
               <span
-                className="f-display whitespace-nowrap text-[13vw] text-transparent sm:text-[7vw]"
-                style={{ WebkitTextStroke: "2px #F3EFE6" }}
+                className="f-serif whitespace-nowrap text-[13vw] text-white/70 sm:text-[6.5vw]"
               >
-                Build loud
+                build something great
               </span>
-              <Spark size={56} color="#34D399" className="spin-slow shrink-0" />
+              <Spark size={40} color="#34D399" className="spin-slow shrink-0" />
             </span>
           ))}
         </Marquee>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-5 pt-12 sm:px-8 sm:pt-16">
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-14 sm:px-8 sm:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="label text-[var(--yolk)]">Got an idea?</p>
+            <p className="label flex items-center gap-2 text-[#A7F3D0]"><span className="h-1.5 w-1.5 rounded-full bg-[#A7F3D0]" /> Got an idea?</p>
             <h2 className="f-display mt-5 text-5xl sm:text-6xl lg:text-7xl">
               Bring it.
               <br />
-              <span className="f-serif text-[1.08em] font-normal tracking-normal text-[var(--mint)]">we&apos;ll make it real.</span>
+              <span className="f-serif text-[1.08em] font-normal tracking-normal text-[#A7F3D0]">we&apos;ll make it real.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg text-white/75">
               Two-minute brief, one real human on the other end, and a reply within 24 hours.
             </p>
             <Magnetic className="mt-9 inline-block">
-              <Link href="/contact" className="btn btn-yolk !px-7 !py-5 !text-[13px]">
+              <Link href="/contact" className="btn btn-paper !px-7 !py-5">
                 Start a project <Arrow size={15} />
               </Link>
             </Magnetic>
@@ -103,14 +104,14 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="grid h-12 w-12 place-items-center border-2 border-white/80 transition-all duration-200 hover:-translate-y-1 hover:bg-[var(--bubblegum)] hover:shadow-[4px_4px_0_#0E0E10]"
+                  className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/5 transition-all duration-500 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#047857]"
                 >
                   <InstagramIcon width={20} height={20} />
                 </a>
                 <a
                   href="#"
                   aria-label="LinkedIn"
-                  className="grid h-12 w-12 place-items-center border-2 border-white/80 transition-all duration-200 hover:-translate-y-1 hover:bg-[var(--sky)] hover:shadow-[4px_4px_0_#0E0E10]"
+                  className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/5 transition-all duration-500 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#047857]"
                 >
                   <LinkedinIcon width={20} height={20} />
                 </a>
@@ -126,11 +127,11 @@ export default function Footer() {
             {WORDMARK.map((c, i) => (
               <motion.span
                 key={i}
-                initial={{ y: "100%" }}
-                whileInView={{ y: "0%" }}
+                initial={{ y: "100%", opacity: 0, filter: "blur(12px)" }}
+                whileInView={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: i * 0.035, ease: EASE }}
-                className="f-display inline-block text-[6.6vw] sm:text-[6.9vw] md:text-[7.1vw] lg:text-[7.3vw] leading-[0.85] text-[#F3EFE6] transition-colors duration-200 hover:text-[var(--yolk)] 2xl:text-[100px]"
+                transition={{ duration: 1.1, delay: i * 0.045, ease: EASE }}
+                className="f-display inline-block text-[6.6vw] sm:text-[6.9vw] md:text-[7.1vw] lg:text-[7.3vw] leading-[0.85] text-white/90 transition-all duration-500 hover:-translate-y-2 hover:text-[#A7F3D0] 2xl:text-[100px]"
               >
                 {c}
               </motion.span>

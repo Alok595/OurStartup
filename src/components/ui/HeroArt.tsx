@@ -7,14 +7,14 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
  * Flat shapes, hard ink outlines, square joins — matches the rest of the site.
  */
 
-const INK = "#0E0E10";
-const PAPER = "#FFFDF8";
-const YOLK = "#FFD23F";
-const LIME = "#CCFF2E";
-const GUM = "#FF3D7F";
+const INK = "#0A1F17";
+const PAPER = "#FFFFFF";
+const YOLK = "#6EE7B7";
+const LIME = "#A7F3D0";
+const GUM = "#10B981";
 const MINT = "#34D399";
-const SKY = "#60A5FA";
-const FLAME = "#FF5A1F";
+const SKY = "#5EEAD4";
+const FLAME = "#10B981";
 
 const S = { stroke: INK, strokeWidth: 3, strokeLinejoin: "miter" as const, strokeLinecap: "square" as const };
 const loop = (duration: number, delay = 0) => ({ duration, delay, repeat: Infinity, ease: "easeInOut" as const });
@@ -324,7 +324,7 @@ export default function HeroArt({ index, bg, fg, tag }: { index: number; bg: str
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="relative aspect-square w-full overflow-hidden border-[3px] border-[var(--edge)] shadow-[8px_8px_0_var(--shadow)] transition-colors duration-500"
+        className="relative aspect-square w-full overflow-hidden border border-[var(--edge)] soft-lg transition-colors duration-500"
         style={{ backgroundColor: bg }}
       >
         <div aria-hidden className="ruled absolute inset-0 opacity-25" />

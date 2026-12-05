@@ -29,11 +29,11 @@ const CLIENTS: Client[] = [
 
 export default function ClientsSection() {
   return (
-    <section aria-label="Our clients" className="relative border-y-2 border-[var(--edge)] bg-[var(--paper)]">
+    <section aria-label="Our clients" className="relative border-y border-[var(--edge)] bg-[var(--paper)]">
       <div className="mx-auto flex max-w-[1400px] flex-col lg:min-h-[65vh] lg:flex-row lg:items-stretch">
-        <div className="flex flex-none flex-col justify-center border-b-2 border-[var(--edge)] px-5 py-10 sm:px-8 lg:w-[34%] lg:border-b-0 lg:border-r-2 lg:py-16">
+        <div className="flex flex-none flex-col justify-center border-b border-[var(--edge)] px-5 py-10 sm:px-8 lg:w-[34%] lg:border-b-0 lg:border-r lg:py-16">
           <p className="label flex items-center gap-2 text-[var(--sub)]">
-            <span className="inline-block h-3 w-3 bg-[var(--lime)]" /> Our clients
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--lime)]" /> Our clients
           </p>
           <h2 className="f-display mt-4 text-6xl leading-[0.9] text-[var(--ink)] sm:text-7xl lg:text-8xl">
             Trusted <br className="hidden lg:block" />
@@ -52,7 +52,7 @@ export default function ClientsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
-              className="w-[80vw] flex-none border-r-2 border-[var(--edge)] last:border-r-0 sm:w-auto sm:flex-1"
+              className="w-[80vw] flex-none border-r border-[var(--edge)] last:border-r-0 sm:w-auto sm:flex-1"
             >
               <a
                 href={c.url}

@@ -21,11 +21,11 @@ type ServiceItem = {
 
 const LOOK: Record<string, { panel: string; chip: string }> = {
   web: { panel: "panel-emerald", chip: "#34D399" },
-  mobile: { panel: "panel-cobalt", chip: "#60A5FA" },
-  ai: { panel: "panel-grape", chip: "#C4B5FD" },
-  automation: { panel: "panel-flame", chip: "#FFD23F" },
-  branding: { panel: "panel-grape", chip: "#FF8FB4" },
-  custom: { panel: "panel-cobalt", chip: "#FFD23F" },
+  mobile: { panel: "panel-cobalt", chip: "#5EEAD4" },
+  ai: { panel: "panel-grape", chip: "#99F6E4" },
+  automation: { panel: "panel-flame", chip: "#6EE7B7" },
+  branding: { panel: "panel-grape", chip: "#A7F3D0" },
+  custom: { panel: "panel-cobalt", chip: "#6EE7B7" },
 };
 
 const SERVICES: ServiceItem[] = [
@@ -194,7 +194,7 @@ export default function Services() {
         highlight="help."
         highlightBg="var(--bubblegum)"
         description="Pick one, or stack a few — most clients start with a website and come back for the app, the automation and the AI layer on top. Open a row to see exactly what's included."
-        chips={[{ text: "06 services" }, { text: "Free consultation", bg: "#FFD23F" }, { text: "Reply < 24h", bg: "#34D399" }]}
+        chips={[{ text: "06 services" }, { text: "Free consultation", bg: "#6EE7B7" }, { text: "Reply < 24h", bg: "#34D399" }]}
         actions={
           <>
             <Magnetic>
@@ -213,12 +213,12 @@ export default function Services() {
 
       {/* Index */}
       <div className="mx-auto max-w-[1400px] px-5 pb-10 sm:px-8">
-        <div className="border-t-[3px] border-[var(--edge)]">
+        <div className="border-t border-[var(--edge)]">
           {SERVICES.map((s, i) => {
             const isOpen = open === s.id;
             const look = LOOK[s.id];
             return (
-              <Reveal key={s.id} delay={i * 0.04} className="border-b-[3px] border-[var(--edge)]">
+              <Reveal key={s.id} delay={i * 0.04} className="border-b border-[var(--edge)]">
                 <button
                   onClick={() => setOpen(isOpen ? null : s.id)}
                   aria-expanded={isOpen}
@@ -231,22 +231,22 @@ export default function Services() {
                       style={{ backgroundColor: look.chip }}
                     />
                   )}
-                  <span className="label relative w-8 shrink-0 pl-1 text-[var(--sub)] transition-colors group-hover:text-[#0E0E10]">{s.index}</span>
+                  <span className="label relative w-8 shrink-0 pl-1 text-[var(--sub)] transition-colors group-hover:text-[#0A1F17]">{s.index}</span>
                   <span className="relative min-w-0 flex-1">
                     <span
                       className={`f-display block text-[7.4vw] transition-[color,transform] duration-500 ease-[var(--ease-out)] sm:text-6xl lg:text-7xl ${
-                        isOpen ? "text-[var(--accent)]" : "text-[var(--ink)] group-hover:translate-x-3 group-hover:text-[#0E0E10]"
+                        isOpen ? "text-[var(--accent)]" : "text-[var(--ink)] group-hover:translate-x-3 group-hover:text-[#0A1F17]"
                       }`}
                     >
                       {s.title}
                     </span>
-                    <span className={`mt-2 max-w-xl text-[var(--sub)] transition-colors group-hover:text-[#0E0E10] ${isOpen ? "hidden" : "hidden sm:block"}`}>
+                    <span className={`mt-2 max-w-xl text-[var(--sub)] transition-colors group-hover:text-[#0A1F17] ${isOpen ? "hidden" : "hidden sm:block"}`}>
                       {s.tagline}
                     </span>
                   </span>
                   <span
-                    className={`relative grid h-12 w-12 shrink-0 place-items-center border-2 border-[var(--edge)] transition-all duration-300 sm:h-16 sm:w-16 ${
-                      isOpen ? "bg-[var(--yolk)] text-[#0E0E10]" : "text-[var(--ink)] group-hover:border-[#0E0E10] group-hover:text-[#0E0E10]"
+                    className={`relative grid h-12 w-12 shrink-0 place-items-center border border-[var(--edge)] transition-all duration-300 sm:h-16 sm:w-16 ${
+                      isOpen ? "bg-[var(--yolk)] text-[#0A1F17]" : "text-[var(--ink)] group-hover:border-[var(--edge)] group-hover:text-[#0A1F17]"
                     }`}
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>
@@ -277,12 +277,12 @@ export default function Services() {
       {/* Band */}
       {/* clip wrapper: the tilted band's corners would otherwise widen the page */}
       <div className="overflow-x-clip py-2">
-        <div className="-mx-4 my-14 -rotate-[1.5deg] border-y-[3px] border-[var(--edge)] bg-[var(--yolk)] py-4 text-[#0E0E10]">
+        <div className="my-14 border-y border-[var(--line)] py-6 text-[var(--ink)]">
           <Marquee speed={34}>
             {SERVICES.map((s) => (
               <span key={s.id} className="flex items-center gap-6 pr-6">
                 <span className="f-display whitespace-nowrap text-3xl sm:text-5xl">{s.title}</span>
-                <Spark size={24} color="#0E0E10" />
+                <Spark size={24} color="#0A1F17" />
               </span>
             ))}
           </Marquee>
@@ -295,9 +295,9 @@ export default function Services() {
 function ServicePanel({ s, panel, chip }: { s: ServiceItem; panel: string; chip: string }) {
   const Icon = s.icon;
   return (
-    <div className={`${panel} halftone mb-8 grid gap-10 border-2 border-[var(--edge)] p-6 sm:p-10 lg:grid-cols-12`}>
+    <div className={`${panel} halftone mb-8 grid gap-10 border border-[var(--edge)] p-6 sm:p-10 lg:grid-cols-12`}>
       <div className="lg:col-span-5">
-        <span className="grid h-16 w-16 place-items-center border-2 border-[#0E0E10] text-[#0E0E10] shadow-[4px_4px_0_#0E0E10]" style={{ backgroundColor: chip }}>
+        <span className="grid h-16 w-16 place-items-center border border-[var(--edge)] text-[#0A1F17] soft-sm" style={{ backgroundColor: chip }}>
           <Icon size={28} strokeWidth={2} />
         </span>
         <p className="f-serif mt-8 text-3xl leading-tight">{s.tagline}</p>
@@ -334,7 +334,7 @@ function ServicePanel({ s, panel, chip }: { s: ServiceItem; panel: string; chip:
         <p className="label mt-10 opacity-70">How it runs</p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {s.process.map((p, i) => (
-            <li key={p.label} className="border-2 border-[#0E0E10] bg-[#FFFDF8] p-4 text-[#0E0E10] shadow-[4px_4px_0_#0E0E10]">
+            <li key={p.label} className="border border-[var(--edge)] bg-[#FFFFFF] p-4 text-[#0A1F17] soft-sm">
               <span className="label opacity-60">Step {i + 1}</span>
               <span className="f-display-narrow mt-2 block text-xl">{p.label}</span>
               <span className="mt-1 block text-sm leading-snug opacity-75">{p.detail}</span>

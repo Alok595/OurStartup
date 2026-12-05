@@ -19,9 +19,9 @@ export default function WhatsAppButton() {
       transition={{ delay: 1, type: "spring", stiffness: 260, damping: 16 }}
       whileHover={{ rotate: -8, scale: 1.08 }}
       whileTap={{ scale: 0.92 }}
-      className="group fixed bottom-[84px] right-5 z-50 hidden h-12 w-12 place-items-center border-2 border-[#0E0E10] bg-[#25D366] text-[#0E0E10] shadow-[4px_4px_0_#0E0E10] sm:bottom-[92px] sm:right-6 md:grid"
+      className="group fixed bottom-[84px] right-5 z-50 hidden h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_28px_-8px_rgba(37,211,102,0.6)] sm:bottom-[92px] sm:right-6 md:grid"
     >
-      <span className="label pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap border-2 border-[#0E0E10] bg-[#FFFDF8] px-2.5 py-1.5 !text-[10px] text-[#0E0E10] opacity-0 transition-opacity group-hover:opacity-100 sm:block">
+      <span className="label pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-[var(--paper)] px-3 py-1.5 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.25)] !text-[10px] text-[var(--ink)] opacity-0 transition-opacity group-hover:opacity-100 sm:block">
         Chat with us
       </span>
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">

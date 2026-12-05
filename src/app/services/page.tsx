@@ -43,7 +43,7 @@ export default function ServicesPage() {
         }}
       />
       <Services />
-      <div className="border-t-2 border-[var(--edge)]">
+      <div className="border-t border-[var(--edge)]">
         <FAQSection faqs={SERVICES_FAQS} title="Before you pick one." />
       </div>
     </main>

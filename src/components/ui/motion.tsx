@@ -1,9 +1,80 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, animate } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring, useScroll, useTransform, animate, MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-export const EASE = [0.16, 1, 0.3, 1] as const;
+export const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Pointer-tracking spotlight: sets --mx/--my on the element for the `.spotlight` CSS glow. */
+export function spotlightMove(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
+/** Card that tilts gently in 3D toward the pointer. */
+export function Tilt({ children, className, max = 6 }: { children: React.ReactNode; className?: string; max?: number }) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 160, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 160, damping: 18 });
+  return (
+    <motion.div
+      className={className}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+        spotlightMove(e);
+      }}
+      onPointerLeave={() => {
+        rx.set(0);
+        ry.set(0);
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Paragraph whose words fill from faint to full ink as it scrolls through the viewport. */
+export function ScrollFillText({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <FillWord key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+          {w}
+        </FillWord>
+      ))}
+    </p>
+  );
+}
+
+function FillWord({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  return (
+    <motion.span aria-hidden style={{ opacity }} className="inline">
+      {children}{" "}
+    </motion.span>
+  );
+}
+
+/** Vertical line that draws itself as its container scrolls past. */
+export function ScrollLine({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+  return (
+    <div ref={ref} aria-hidden className={`pointer-events-none absolute w-px bg-[var(--line)] ${className ?? ""}`}>
+      <motion.div style={{ scaleY }} className="h-full w-full origin-top bg-[linear-gradient(#34D399,#059669)]" />
+    </div>
+  );
+}
 
 const ADMIN_ROUTES = ["/login", "/dashboard", "/leads", "/portfolio", "/erp-manager", "/settings", "/stories", "/clients", "/interested-clients"];
 export const isAdminRoute = (path?: string | null) => !!path && ADMIN_ROUTES.some((r) => path.startsWith(r));
@@ -62,8 +133,11 @@ export function SplitWords({
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span
             className="inline-block"
-            variants={{ hidden: { y: "110%" }, shown: { y: "0%" } }}
-            transition={{ duration: 0.8, delay: delay + i * stagger, ease: EASE }}
+            variants={{
+              hidden: { y: "110%", opacity: 0, filter: "blur(8px)" },
+              shown: { y: "0%", opacity: 1, filter: "blur(0px)" },
+            }}
+            transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE }}
           >
             {w}
             {i < words.length - 1 ? "\u00A0" : ""}

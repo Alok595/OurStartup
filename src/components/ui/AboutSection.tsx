@@ -8,8 +8,8 @@ import PageHero from "@/components/ui/PageHero";
 
 const PILLARS = [
   { label: "System design", icon: Cpu, bg: "#34D399", rot: -5 },
-  { label: "Security first", icon: Shield, bg: "#60A5FA", rot: 4 },
-  { label: "Extreme performance", icon: Zap, bg: "#FFD23F", rot: -2 },
+  { label: "Security first", icon: Shield, bg: "#5EEAD4", rot: 4 },
+  { label: "Extreme performance", icon: Zap, bg: "#6EE7B7", rot: -2 },
 ];
 
 const ADVANTAGES = [
@@ -21,12 +21,12 @@ const ADVANTAGES = [
   {
     title: "Algorithmic precision",
     desc: "Complex logic, deep integrations and AI pipelines handled with academic rigour. Hard maths and tricky routing are where we're at home.",
-    color: "#FF8FB4",
+    color: "#A7F3D0",
   },
   {
     title: "Future-proof stacks",
     desc: "Modern, robust technology only — MERN, Next.js, React Native and PostgreSQL — so your product isn't legacy on day one.",
-    color: "#60A5FA",
+    color: "#5EEAD4",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function AboutSection() {
         highlight="IIT minds."
         highlightBg="var(--sky)"
         description="We're a collective of engineers from the Indian Institutes of Technology. We don't just build websites — we architect scalable, high-performance digital infrastructure for startups and enterprises that refuse to compromise on quality."
-        chips={[{ text: "IIT engineers" }, { text: "100% hand-coded", bg: "#FFD23F" }, { text: "India → everywhere", bg: "#34D399" }]}
+        chips={[{ text: "IIT engineers" }, { text: "100% hand-coded", bg: "#6EE7B7" }, { text: "India → everywhere", bg: "#34D399" }]}
         actions={
           <>
             <Magnetic>
@@ -60,7 +60,7 @@ export default function AboutSection() {
       />
 
       {/* Vision */}
-      <div className="border-y-2 border-[var(--edge)] bg-[var(--paper)] px-5 py-24 sm:px-8 sm:py-32">
+      <div className="border-y border-[var(--edge)] bg-[var(--paper)] px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto grid max-w-[1400px] items-center gap-16 lg:grid-cols-2">
           <div>
             <Reveal>
@@ -82,11 +82,11 @@ export default function AboutSection() {
           </div>
 
           <Reveal delay={0.15}>
-            <div className="panel-grape halftone relative aspect-square w-full overflow-hidden border-2 border-[var(--edge)] shadow-[10px_10px_0_var(--shadow)]">
+            <div className="panel-grape halftone relative aspect-square w-full overflow-hidden border border-[var(--edge)] soft-lg">
               <span aria-hidden className="f-display absolute -bottom-[0.12em] -left-[0.04em] select-none text-[42vw] leading-none text-white/10 lg:text-[22rem]">
                 IIT
               </span>
-              <Spark size={90} color="#FFD23F" className="spin-slow absolute right-8 top-8" />
+              <Spark size={90} color="#6EE7B7" className="spin-slow absolute right-8 top-8" />
               <div className="absolute inset-0 flex flex-col items-start justify-center gap-5 p-8 sm:p-12">
                 {PILLARS.map((p, i) => (
                   <motion.span
@@ -96,7 +96,7 @@ export default function AboutSection() {
                     whileHover={{ rotate: 0, scale: 1.05 }}
                     viewport={{ once: true }}
                     transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.2 + i * 0.12 }}
-                    className="flex items-center gap-3 border-2 border-[#0E0E10] px-5 py-4 text-[#0E0E10] shadow-[5px_5px_0_#0E0E10]"
+                    className="flex items-center gap-3 border border-[var(--edge)] px-5 py-4 text-[#0A1F17] soft-md"
                     style={{ backgroundColor: p.bg, marginLeft: i * 28 }}
                   >
                     <p.icon size={22} strokeWidth={2.4} />
@@ -134,9 +134,9 @@ export default function AboutSection() {
                 transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
                 className="card-pop flex flex-col"
               >
-                <div className="relative flex h-40 items-end justify-between border-b-2 border-[var(--edge)] p-5" style={{ backgroundColor: a.color }}>
-                  <span className="f-display text-8xl leading-[0.75] text-[#0E0E10]">0{i + 1}</span>
-                  <Spark size={32} color="#0E0E10" />
+                <div className="relative flex h-40 items-end justify-between border-b border-[var(--edge)] p-5" style={{ backgroundColor: a.color }}>
+                  <span className="f-display text-8xl leading-[0.75] text-[#0A1F17]">0{i + 1}</span>
+                  <Spark size={32} color="#0A1F17" />
                 </div>
                 <div className="p-6">
                   <h3 className="f-display-narrow text-2xl text-[var(--ink)]">{a.title}</h3>
@@ -146,7 +146,7 @@ export default function AboutSection() {
             ))}
           </div>
 
-          <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-2 border-[var(--edge)] bg-[var(--yolk)] p-8 text-[#0E0E10] shadow-[8px_8px_0_var(--shadow)] sm:flex-row sm:items-center sm:p-10">
+          <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 border border-[var(--edge)] bg-[var(--yolk)] p-8 text-[#0A1F17] soft-lg sm:flex-row sm:items-center sm:p-10">
             <p className="f-display-narrow text-3xl leading-tight sm:text-4xl">
               Got something hard to build? <span className="f-serif font-normal">Good.</span>
             </p>
