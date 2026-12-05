@@ -44,8 +44,8 @@ export default function IntroSection() {
               {AUDIENCE.map((a, i) => (
                 <motion.span
                   key={a.label}
-                  initial={{ opacity: 0, x: -24, filter: "blur(6px)" }}
-                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   whileHover={{ x: 6 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 + i * 0.1 }}

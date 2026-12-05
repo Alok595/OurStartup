@@ -181,9 +181,9 @@ export default function Hero() {
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={slide.word}
-                  initial={{ y: "100%", opacity: 0, filter: "blur(10px)" }}
-                  animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-                  exit={{ y: "-100%", opacity: 0, filter: "blur(10px)" }}
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block whitespace-nowrap pb-[0.06em]"
                 >
@@ -235,9 +235,9 @@ export default function Hero() {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={slide.tag}
-                  initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="max-w-xl text-lg leading-snug text-[var(--sub)] sm:text-xl"
                 >

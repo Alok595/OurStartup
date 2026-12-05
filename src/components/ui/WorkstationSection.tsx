@@ -145,9 +145,9 @@ export default function WorkstationSection() {
               <AnimatePresence mode="wait">
                 <motion.figure
                   key={idx}
-                  initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.45, ease: EASE }}
                   className="relative flex h-full flex-col justify-between gap-10"
                 >

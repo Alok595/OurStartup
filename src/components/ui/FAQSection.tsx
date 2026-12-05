@@ -65,8 +65,8 @@ export default function FAQSection({ faqs, title = "Frequently asked" }: { faqs:
                     className="overflow-hidden"
                   >
                     <motion.p
-                      initial={{ y: -8, filter: "blur(4px)" }}
-                      animate={{ y: 0, filter: "blur(0px)" }}
+                      initial={{ y: -8 }}
+                      animate={{ y: 0 }}
                       transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                       className="max-w-2xl pb-7 pl-[3.6rem] pr-6 text-[16px] leading-relaxed text-[var(--sub)] sm:pl-[4.6rem]"
                     >

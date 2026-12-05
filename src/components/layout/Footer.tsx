@@ -127,8 +127,8 @@ export default function Footer() {
             {WORDMARK.map((c, i) => (
               <motion.span
                 key={i}
-                initial={{ y: "100%", opacity: 0, filter: "blur(12px)" }}
-                whileInView={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                initial={{ y: "100%", opacity: 0 }}
+                whileInView={{ y: "0%", opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.1, delay: i * 0.045, ease: EASE }}
                 className="f-display inline-block text-[6.6vw] sm:text-[6.9vw] md:text-[7.1vw] lg:text-[7.3vw] leading-[0.85] text-white/90 transition-all duration-500 hover:-translate-y-2 hover:text-[#A7F3D0] 2xl:text-[100px]"

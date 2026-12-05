@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/layout/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -88,6 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -105,22 +105,20 @@ export default function RootLayout({
             })
           }}
         />
-        {/* Paper grain — one fixed layer, GPU-cheap */}
+        {/* Paper grain — desktop only; a full-screen overlay costs too much fill-rate on phones */}
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-0 z-[60] opacity-[0.025] dark:opacity-[0.04]"
+          className="pointer-events-none fixed inset-0 z-[60] hidden opacity-[0.025] [transform:translateZ(0)] md:block dark:opacity-[0.04]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
         />
         <ThemeProvider>
-          <SmoothScroll>
-            <Navbar />
-            {children}
-            <Footer />
-            <MobileDock />
-            <ScrollToTop />
-            <WhatsAppButton />
-            <Cursor />
-          </SmoothScroll>
+          <Navbar />
+          {children}
+          <Footer />
+          <MobileDock />
+          <ScrollToTop />
+          <WhatsAppButton />
+          <Cursor />
         </ThemeProvider>
       </body>
     </html>

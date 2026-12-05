@@ -41,22 +41,34 @@ export default function Cursor() {
       }
       const t = e.target as HTMLElement | null;
       targetScale = t?.closest("a, button, [role='button'], input, textarea, label, select") ? 2.4 : 1;
+      wake();
     };
     const onLeave = () => {
       visible = false;
       d.style.opacity = "0";
       r.style.opacity = "0";
     };
-    const onDown = () => (targetScale *= 0.7);
-    const onUp = () => (targetScale /= 0.7);
+    const onDown = () => {
+      targetScale *= 0.7;
+      wake();
+    };
+    const onUp = () => {
+      targetScale /= 0.7;
+      wake();
+    };
 
+    // Only runs while the ring is still catching up — sleeps when the pointer is idle.
     const tick = () => {
       rx += (mx - rx) * 0.2;
       ry += (my - ry) * 0.2;
       scale += (targetScale - scale) * 0.18;
       d.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
       r.style.transform = `translate3d(${rx - 14}px, ${ry - 14}px, 0) scale(${scale}) rotate(${(scale - 1) * 32}deg)`;
-      raf = requestAnimationFrame(tick);
+      const settled = Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1 && Math.abs(targetScale - scale) < 0.001;
+      raf = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
     document.documentElement.classList.add("has-cursor");
@@ -64,7 +76,6 @@ export default function Cursor() {
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -83,13 +94,13 @@ export default function Cursor() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-7 w-7 border border-[var(--yolk)] opacity-0 mix-blend-difference [@media(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[200] hidden h-7 w-7 border border-[var(--accent)] opacity-0 will-change-transform [@media(pointer:fine)]:block"
         style={{ transition: "opacity 200ms" }}
       />
       <div
         ref={dot}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[201] hidden h-1.5 w-1.5 bg-[var(--yolk)] opacity-0 mix-blend-difference [@media(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[201] hidden h-1.5 w-1.5 bg-[var(--accent)] opacity-0 will-change-transform [@media(pointer:fine)]:block"
         style={{ transition: "opacity 200ms" }}
       />
     </>

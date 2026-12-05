@@ -134,8 +134,8 @@ export function SplitWords({
           <motion.span
             className="inline-block"
             variants={{
-              hidden: { y: "110%", opacity: 0, filter: "blur(8px)" },
-              shown: { y: "0%", opacity: 1, filter: "blur(0px)" },
+              hidden: { y: "110%", opacity: 0 },
+              shown: { y: "0%", opacity: 1 },
             }}
             transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE }}
           >
